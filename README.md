@@ -4,6 +4,8 @@
 
 MergeShip is the first dual-sided platform that professionalizes open-source contribution through structured learning paths, hierarchical peer mentorship, and intelligent organization tools—making open source sustainable for both sides.
 
+🔗 **[View Live Demo](https://merge-ship.vercel.app)** | 📖 **[Read the Documentation](#-getting-started)**
+
 ---
 
 ## 🎯 The Problem We Solve
@@ -118,8 +120,8 @@ MergeShip is the first dual-sided platform that professionalizes open-source con
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/mergeship.git
-cd mergeship
+git clone https://github.com/nextgendev2029/MergeShip.git
+cd MergeShip
 ```
 
 ### 2. Install Dependencies
@@ -460,51 +462,8 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ---
 
-## 📞 Contact & Support
-
-- **Website**: [https://mergeship.com](https://mergeship.com)
-- **Email**: hello@mergeship.com
-- **Twitter**: [@MergeShipHQ](https://twitter.com/MergeShipHQ)
-- **Discord**: [Join our community](https://discord.gg/mergeship)
-- **GitHub Issues**: [Report bugs](https://github.com/yourusername/mergeship/issues)
-
----
-
-## 📈 Stats & Metrics
-
-- **Active Contributors**: 2,500+
-- **Repositories**: 150+
-- **Issues Solved**: 50,000+
-- **XP Earned**: 10M+
-- **Uptime**: 99.9%
-
----
-
-## 🎯 Market Opportunity
-
-- **56 million** active GitHub users
-- **15,000** OSS organizations with 10+ contributors
-- **$28 billion** developer tools market
-- **46%** of maintainers feel overwhelmed (GitHub 2023)
-
----
-
 **Built with ❤️ by developers who've lived both sides of the open-source crisis**
 
 ---
 
-## 🚀 Quick Links
-
-- [Live Demo](https://mergeship-demo.com)
-- [Documentation](https://docs.mergeship.com)
-- [API Reference](https://api.mergeship.com/docs)
-- [Blog](https://blog.mergeship.com)
-- [Changelog](CHANGELOG.md)
-
----
-
 **⭐ Star us on GitHub if you find MergeShip useful!**
-
-**🐛 Found a bug? [Report it](https://github.com/yourusername/mergeship/issues)**
-
-**💡 Have a feature idea? [Let us know](https://github.com/yourusername/mergeship/discussions)**
