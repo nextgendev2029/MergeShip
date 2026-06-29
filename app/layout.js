@@ -14,7 +14,7 @@ const outfit = Outfit({
 })
 
 export const metadata = {
-  title: 'MergeShip — Level Up Your Open Source Journey',
+  title: 'MergeShip | Level Up Your Open Source Journey',
   description:
     'MergeShip turns open source into a skill-building RPG. Gamified issues, XP, achievements, and community for contributors and maintainers.',
 }
@@ -30,7 +30,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#060611] text-[#F8F8FF] antialiased">
+      <body className="min-h-screen bg-[#0E0E0D] text-[#EDEBE4] antialiased">
         {children}
       </body>
     </html>
