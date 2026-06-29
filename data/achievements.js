@@ -13,15 +13,15 @@ export const STATIC_ACHIEVEMENTS = [
 ]
 
 export const RARITY_GRADIENTS = {
-  Legendary: 'linear-gradient(135deg, #FBBF24 0%, #EF4444 100%)',
-  Epic:      'linear-gradient(135deg, #A78BFA 0%, #6D28D9 100%)',
-  Rare:      'linear-gradient(135deg, #67E8F9 0%, #1D4ED8 100%)',
-  Common:    'linear-gradient(135deg, #A0A0C0 0%, #4B5563 100%)',
+  Legendary: 'linear-gradient(135deg, #F2CC60 0%, #B7811C 100%)',
+  Epic:      'linear-gradient(135deg, #F0883E 0%, #9B4215 100%)',
+  Rare:      'linear-gradient(135deg, #8FD0C0 0%, #2F6F63 100%)',
+  Common:    'linear-gradient(135deg, #A5A299 0%, #5C5A54 100%)',
 }
 
 export const RARITY_COLORS = {
-  Legendary: '#FBBF24',
-  Epic:      '#A78BFA',
-  Rare:      '#67E8F9',
-  Common:    '#A0A0C0',
+  Legendary: '#E3B341',
+  Epic:      '#F0883E',
+  Rare:      '#8FD0C0',
+  Common:    '#A5A299',
 }
