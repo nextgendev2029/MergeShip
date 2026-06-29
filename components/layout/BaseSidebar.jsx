@@ -1,8 +1,9 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { GitMerge, Settings, LogOut } from 'lucide-react'
+import { GitMerge, Settings, LogOut, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { account } from '@/lib/appwrite'
 
@@ -19,9 +20,26 @@ export default function BaseSidebar({
   navItems = [],
   currentPath = '/',
   mode = 'contributor',
-  accentColor = '#D8B4FE',
+  accentColor = '#F0883E',
 }) {
   const router = useRouter()
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  // Close the mobile drawer whenever the route changes
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [currentPath])
+
+  // Highlight only the most specific matching item
+  // (so /maintainer/triage doesn't also light up /maintainer)
+  const activeHref = navItems
+    .map((item) => item.href)
+    .filter(
+      (href) =>
+        currentPath === href ||
+        (href !== '/' && currentPath?.startsWith(href + '/'))
+    )
+    .sort((a, b) => b.length - a.length)[0]
 
   const handleLogout = async () => {
     try {
@@ -72,13 +90,47 @@ export default function BaseSidebar({
   }
 
   const handleSettings = () => {
-    // Navigate to settings page (to be implemented)
     router.push('/settings')
   }
 
   return (
+    <>
+    {/* Mobile top bar */}
+    <div className="md:hidden fixed top-0 inset-x-0 h-14 z-40 flex items-center justify-between px-4 bg-[#121211] border-b border-[rgba(255,255,255,0.08)]">
+      <div className="flex items-center gap-2.5">
+        <div
+          className="w-8 h-8 rounded-lg flex items-center justify-center"
+          style={{ background: accentColor }}
+        >
+          <GitMerge className="h-4 w-4 text-[#121211]" strokeWidth={2.5} />
+        </div>
+        <span className="font-bold text-[#EDEBE4] text-[15px]" style={{ fontFamily: 'Outfit, sans-serif' }}>
+          MergeShip
+        </span>
+      </div>
+      <button
+        type="button"
+        onClick={() => setMobileOpen((v) => !v)}
+        aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+        aria-expanded={mobileOpen}
+        className="p-2 -mr-2 text-[#A5A299] hover:text-[#EDEBE4]"
+      >
+        {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+      </button>
+    </div>
+    {mobileOpen ? (
+      <div
+        className="md:hidden fixed inset-0 z-40 bg-black/60"
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
+      />
+    ) : null}
+
     <aside
-      className="fixed left-0 top-0 h-screen w-64 bg-[#0D0D15] border-r border-[rgba(255,255,255,0.05)] flex flex-col z-40"
+      className={cn(
+        'fixed left-0 top-0 h-screen w-64 bg-[#121211] border-r border-[rgba(255,255,255,0.08)] flex flex-col z-50 transition-transform duration-200',
+        mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+      )}
     >
       {/* Logo */}
       <div className="flex items-center gap-3 px-6 h-16 border-b border-[rgba(255,255,255,0.05)]">
@@ -86,10 +138,10 @@ export default function BaseSidebar({
           className="w-9 h-9 rounded-lg flex items-center justify-center"
           style={{ background: accentColor }}
         >
-          <GitMerge className="h-5 w-5 text-[#0D0D15]" strokeWidth={2.5} />
+          <GitMerge className="h-5 w-5 text-[#121211]" strokeWidth={2.5} />
         </div>
         <div className="flex flex-col leading-tight">
-          <span className="font-bold text-[#F8F8FF] text-[15px] tracking-tight" style={{ fontFamily: 'Outfit, sans-serif' }}>
+          <span className="font-bold text-[#EDEBE4] text-[15px] tracking-tight" style={{ fontFamily: 'Outfit, sans-serif' }}>
             MergeShip
           </span>
           <span
@@ -105,16 +157,14 @@ export default function BaseSidebar({
       <nav className="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
         {navItems.map((item) => {
           const Icon = item.icon
-          const isActive =
-            currentPath === item.href ||
-            (item.href !== '/' && currentPath?.startsWith(item.href))
+          const isActive = item.href === activeHref
           return (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
                 'flex items-center gap-3 px-4 py-2.5 rounded-lg text-[14px] transition-colors',
-                'text-[#A0A0C0] hover:text-[#F8F8FF] hover:bg-[rgba(255,255,255,0.03)]',
+                'text-[#A5A299] hover:text-[#EDEBE4] hover:bg-[rgba(255,255,255,0.03)]',
                 isActive && 'nav-active font-semibold'
               )}
             >
@@ -130,14 +180,14 @@ export default function BaseSidebar({
         <div className="flex items-center justify-between px-2">
           <button 
             onClick={handleSettings}
-            className="flex items-center gap-2 text-[13px] text-[#A0A0C0] hover:text-[#F8F8FF] transition-colors cursor-pointer"
+            className="flex items-center gap-2 text-[13px] text-[#A5A299] hover:text-[#EDEBE4] transition-colors cursor-pointer"
           >
             <Settings className="h-4 w-4" />
             Settings
           </button>
           <button 
             onClick={handleLogout}
-            className="flex items-center gap-2 text-[13px] text-[#A0A0C0] hover:text-[#EF4444] transition-colors cursor-pointer"
+            className="flex items-center gap-2 text-[13px] text-[#A5A299] hover:text-[#F85149] transition-colors cursor-pointer"
           >
             <LogOut className="h-4 w-4" />
             Logout
@@ -145,5 +195,6 @@ export default function BaseSidebar({
         </div>
       </div>
     </aside>
+    </>
   )
 }
