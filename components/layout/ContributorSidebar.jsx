@@ -7,6 +7,7 @@ import {
   BarChart3,
   User,
   Users as UsersIcon,
+  GraduationCap,
   MessageCircle,
 } from 'lucide-react'
 import { usePathname } from 'next/navigation'
@@ -16,7 +17,7 @@ const navItems = [
   { label: 'Dashboard',    icon: LayoutDashboard, href: '/dashboard' },
   { label: 'Issues',       icon: Search,          href: '/issues' },
   { label: 'Achievements', icon: Trophy,          href: '/achievements' },
-  { label: 'Mentorship',   icon: UsersIcon,       href: '/mentorship' },
+  { label: 'Mentorship',   icon: GraduationCap,      href: '/mentorship' },
   { label: 'Leaderboard',  icon: BarChart3,       href: '/leaderboard' },
   { label: 'Portfolio',    icon: User,            href: '/portfolio' },
   { label: 'Community',    icon: UsersIcon,       href: '/community' },
@@ -30,7 +31,7 @@ export default function ContributorSidebar() {
       navItems={navItems}
       currentPath={pathname}
       mode="contributor"
-      accentColor="#D8B4FE"
+      accentColor="#F0883E"
     />
   )
 }
