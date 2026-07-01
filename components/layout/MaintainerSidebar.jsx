@@ -18,7 +18,7 @@ export default function MaintainerSidebar() {
       navItems={navItems}
       currentPath={pathname}
       mode="maintainer"
-      accentColor="#38BDF8"
+      accentColor="#5FB3A1"
     />
   )
 }
