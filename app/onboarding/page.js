@@ -100,7 +100,7 @@ export default function OnboardingPage() {
           setStep(STEPS.ANALYZING)
         }
       } catch (_) {
-        // not signed in — stay on role step
+        // not signed in, stay on role step
       }
     })()
     return () => {
@@ -202,7 +202,7 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#15111A] text-[#F8F8FF] flex flex-col">
+    <div className="min-h-screen bg-[#121211] text-[#EDEBE4] flex flex-col">
       <OnboardingNav />
 
       <main className="flex-1 w-full">
@@ -270,11 +270,11 @@ export default function OnboardingPage() {
  * ========================================================= */
 function OnboardingNav() {
   return (
-    <header className="sticky top-0 z-30 bg-[rgba(21,17,26,0.8)] backdrop-blur-md border-b border-white/5">
+    <header className="sticky top-0 z-30 bg-[rgba(18,18,17,0.8)] backdrop-blur-md border-b border-white/5">
       <div className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#D8B4FE] flex items-center justify-center">
-            <GitMerge className="h-4 w-4 text-[#0D0D15]" strokeWidth={2.5} />
+          <div className="w-8 h-8 rounded-lg bg-[#FFA657] flex items-center justify-center">
+            <GitMerge className="h-4 w-4 text-[#121211]" strokeWidth={2.5} />
           </div>
           <span
             className="font-bold text-[15px]"
@@ -283,7 +283,7 @@ function OnboardingNav() {
             MergeShip
           </span>
         </Link>
-        <div className="flex items-center gap-5 text-[#8B7E9F]">
+        <div className="flex items-center gap-5 text-[#8E8B82]">
           <button className="hover:text-white transition-colors" aria-label="Notifications">
             <Bell className="h-5 w-5" />
           </button>
@@ -299,7 +299,7 @@ function OnboardingNav() {
 function OnboardingFooter() {
   return (
     <footer className="border-t border-white/5 py-6 mt-10">
-      <div className="max-w-6xl mx-auto px-6 md:px-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-2 text-[11px] tracking-[0.2em] uppercase font-semibold text-[#8B7E9F]">
+      <div className="max-w-6xl mx-auto px-6 md:px-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-2 text-[11px] tracking-[0.2em] uppercase font-semibold text-[#8E8B82]">
         <a href="#" className="hover:text-white transition-colors">Documentation</a>
         <a href="#" className="hover:text-white transition-colors">Discord Community</a>
         <a href="#" className="hover:text-white transition-colors">Support</a>
@@ -309,7 +309,7 @@ function OnboardingFooter() {
 }
 
 /* =========================================================
- *                  STEP 1 — ROLE SELECTION
+ *                  STEP 1: ROLE SELECTION
  * ========================================================= */
 function RoleSelection({ onContributor, onMaintainer }) {
   return (
@@ -320,7 +320,7 @@ function RoleSelection({ onContributor, onMaintainer }) {
       className="max-w-5xl mx-auto px-6 md:px-10 py-20 md:py-28"
     >
       <div className="text-center mb-14 animate-fade-in">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2A2136] border border-white/5 text-[11px] tracking-widest uppercase text-[#D8B4FE] mb-6">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#262624] border border-white/5 text-[11px] tracking-widest uppercase text-[#FFA657] mb-6">
           <Sparkles className="h-3 w-3" />
           Step 1 of 4
         </div>
@@ -330,7 +330,7 @@ function RoleSelection({ onContributor, onMaintainer }) {
         >
           How do you want to use <span className="gradient-text">MergeShip</span>?
         </h1>
-        <p className="mt-4 text-[15px] text-[#8B7E9F] max-w-xl mx-auto">
+        <p className="mt-4 text-[15px] text-[#8E8B82] max-w-xl mx-auto">
           Pick a track to tailor your experience. You can switch between modes anytime
           from the sidebar.
         </p>
@@ -339,8 +339,8 @@ function RoleSelection({ onContributor, onMaintainer }) {
       <div className="grid md:grid-cols-2 gap-6 animate-fade-in" style={{ animationDelay: '120ms' }}>
         <RoleCard
           icon={Rocket}
-          accent="#D8B4FE"
-          hoverBorder="hover:border-[#D8B4FE]/50"
+          accent="#FFA657"
+          hoverBorder="hover:border-[#FFA657]/50"
           label="Contributor"
           title="I am a Contributor"
           desc="Level up with curated issues, XP, achievements and community quests."
@@ -353,8 +353,8 @@ function RoleSelection({ onContributor, onMaintainer }) {
         />
         <RoleCard
           icon={ShieldCheck}
-          accent="#38BDF8"
-          hoverBorder="hover:border-[#38BDF8]/50"
+          accent="#5FB3A1"
+          hoverBorder="hover:border-[#5FB3A1]/50"
           label="Maintainer"
           title="I am a Maintainer"
           desc="Keep your repo healthy with AI triage, team workload balancing and analytics."
@@ -374,7 +374,7 @@ function RoleCard({ icon: Icon, accent, hoverBorder, label, title, desc, bullets
   return (
     <button
       onClick={onClick}
-      className={`group relative text-left bg-[#1E1826] border border-white/5 ${hoverBorder} rounded-2xl p-8 transition-all hover:-translate-y-1`}
+      className={`group relative text-left bg-[#191917] border border-white/5 ${hoverBorder} rounded-2xl p-8 transition-all hover:-translate-y-1`}
       style={{ transition: 'transform 0.25s ease, border-color 0.25s ease' }}
     >
       <div
@@ -392,10 +392,10 @@ function RoleCard({ icon: Icon, accent, hoverBorder, label, title, desc, bullets
       >
         {title}
       </h3>
-      <p className="text-[14px] text-[#8B7E9F] leading-relaxed mb-5">{desc}</p>
+      <p className="text-[14px] text-[#8E8B82] leading-relaxed mb-5">{desc}</p>
       <ul className="space-y-2 mb-7">
         {bullets.map((b) => (
-          <li key={b} className="flex items-start gap-2 text-[13px] text-[#A0A0C0]">
+          <li key={b} className="flex items-start gap-2 text-[13px] text-[#A5A299]">
             <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0" style={{ color: accent }} />
             {b}
           </li>
@@ -413,7 +413,7 @@ function RoleCard({ icon: Icon, accent, hoverBorder, label, title, desc, bullets
 }
 
 /* =========================================================
- *                  STEP 2 — CONNECT
+ *                  STEP 2: CONNECT
  * ========================================================= */
 function ConnectStep({ onConnect, onSkip }) {
   return (
@@ -425,7 +425,7 @@ function ConnectStep({ onConnect, onSkip }) {
     >
       <div className="relative">
         {/* vertical spine */}
-        <div className="absolute left-[22px] top-6 bottom-6 w-px bg-gradient-to-b from-[#D8B4FE]/60 via-[#D8B4FE]/20 to-transparent" />
+        <div className="absolute left-[22px] top-6 bottom-6 w-px bg-gradient-to-b from-[#FFA657]/60 via-[#FFA657]/20 to-transparent" />
 
         {/* SECTION 1 */}
         <Section
@@ -437,19 +437,19 @@ function ConnectStep({ onConnect, onSkip }) {
           <div className="grid sm:grid-cols-3 gap-4 mt-6">
             <InfoCard
               icon={Users}
-              color="#A78BFA"
+              color="#F0883E"
               title="Community"
-              desc="Build with developers across the world — from indie hackers to Fortune 500 teams."
+              desc="Build with developers across the world, from indie hackers to large engineering teams."
             />
             <InfoCard
               icon={TrendingUp}
-              color="#67E8F9"
+              color="#8FD0C0"
               title="Skill Growth"
               desc="Real code review and production-grade PRs teach faster than any tutorial."
             />
             <InfoCard
               icon={Award}
-              color="#F472B6"
+              color="#D4A373"
               title="Recognition"
               desc="A public portfolio of shipped work becomes your strongest hiring signal."
             />
@@ -465,13 +465,13 @@ function ConnectStep({ onConnect, onSkip }) {
         >
           <div className="mt-6 grid grid-cols-3 gap-4">
             {[
-              { Icon: GitCommit, label: 'COMMITS', color: '#A78BFA' },
-              { Icon: Database,  label: 'REPOS',   color: '#67E8F9' },
-              { Icon: Code2,     label: 'LANGUAGES', color: '#F472B6' },
+              { Icon: GitCommit, label: 'COMMITS', color: '#F0883E' },
+              { Icon: Database,  label: 'REPOS',   color: '#8FD0C0' },
+              { Icon: Code2,     label: 'LANGUAGES', color: '#D4A373' },
             ].map((m) => (
               <div
                 key={m.label}
-                className="bg-[#1E1826] border border-white/5 rounded-xl p-5 flex flex-col items-center justify-center text-center"
+                className="bg-[#191917] border border-white/5 rounded-xl p-5 flex flex-col items-center justify-center text-center"
               >
                 <div
                   className="w-12 h-12 rounded-xl flex items-center justify-center mb-3"
@@ -480,7 +480,7 @@ function ConnectStep({ onConnect, onSkip }) {
                   <m.Icon className="h-6 w-6" />
                 </div>
                 <div
-                  className="text-[11px] tracking-[0.2em] uppercase font-semibold text-[#8B7E9F]"
+                  className="text-[11px] tracking-[0.2em] uppercase font-semibold text-[#8E8B82]"
                 >
                   {m.label}
                 </div>
@@ -497,36 +497,36 @@ function ConnectStep({ onConnect, onSkip }) {
           subtitle="Connect GitHub and we’ll build your personalized launch plan in seconds."
           last
         >
-          <div className="mt-6 bg-[#1E1826] border border-white/5 rounded-2xl p-8 md:p-10 text-center relative overflow-hidden">
-            <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#D8B4FE]/10 blur-3xl" />
+          <div className="mt-6 bg-[#191917] border border-white/5 rounded-2xl p-8 md:p-10 text-center relative overflow-hidden">
+            <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#FFA657]/10 blur-3xl" />
             <div className="relative">
               <div
-                className="mx-auto w-16 h-16 rounded-full bg-[#D8B4FE] flex items-center justify-center mb-6"
-                style={{ boxShadow: '0 0 30px rgba(216,180,254,0.55)' }}
+                className="mx-auto w-16 h-16 rounded-full bg-[#FFA657] flex items-center justify-center mb-6"
+                style={{ boxShadow: '0 0 30px rgba(255,166,87,0.55)' }}
               >
-                <Rocket className="h-7 w-7 text-[#0D0D15]" strokeWidth={2.2} />
+                <Rocket className="h-7 w-7 text-[#121211]" strokeWidth={2.2} />
               </div>
               <button
                 onClick={onConnect}
                 className="inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold text-[14px] transition-all hover:-translate-y-0.5"
                 style={{
-                  background: '#4ADE80',
+                  background: '#56D364',
                   color: '#062A15',
-                  boxShadow: '0 10px 30px rgba(74,222,128,0.35)',
+                  boxShadow: '0 10px 30px rgba(86,211,100,0.35)',
                 }}
               >
                 <GitMerge className="h-4 w-4" />
                 Connect GitHub Account
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <div className="mt-5 inline-flex items-center gap-2 text-[12px] text-[#8B7E9F]">
+              <div className="mt-5 inline-flex items-center gap-2 text-[12px] text-[#8E8B82]">
                 <Lock className="h-3.5 w-3.5" />
                 We only request read-only access to your public profile.
               </div>
               <div className="mt-6">
                 <button
                   onClick={onSkip}
-                  className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#8B7E9F] hover:text-white transition-colors inline-flex items-center gap-1.5"
+                  className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#8E8B82] hover:text-white transition-colors inline-flex items-center gap-1.5"
                 >
                   Browse paths without data analysis
                   <ArrowRight className="h-3 w-3" />
@@ -543,10 +543,10 @@ function ConnectStep({ onConnect, onSkip }) {
 function Section({ icon: Icon, step, title, subtitle, children, last }) {
   return (
     <div className={`relative pl-16 ${last ? '' : 'mb-14'} animate-fade-in`}>
-      <div className="absolute left-0 top-0 w-11 h-11 rounded-full bg-[#2A2136] border border-white/10 flex items-center justify-center">
-        <Icon className="h-5 w-5 text-[#D8B4FE]" />
+      <div className="absolute left-0 top-0 w-11 h-11 rounded-full bg-[#262624] border border-white/10 flex items-center justify-center">
+        <Icon className="h-5 w-5 text-[#FFA657]" />
       </div>
-      <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#D8B4FE] mb-2">
+      <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#FFA657] mb-2">
         Step {step}
       </div>
       <h2
@@ -555,7 +555,7 @@ function Section({ icon: Icon, step, title, subtitle, children, last }) {
       >
         {title}
       </h2>
-      <p className="mt-2 text-[14px] text-[#8B7E9F] max-w-xl">{subtitle}</p>
+      <p className="mt-2 text-[14px] text-[#8E8B82] max-w-xl">{subtitle}</p>
       {children}
     </div>
   )
@@ -563,7 +563,7 @@ function Section({ icon: Icon, step, title, subtitle, children, last }) {
 
 function InfoCard({ icon: Icon, color, title, desc }) {
   return (
-    <div className="bg-[#1E1826] border border-white/5 rounded-xl p-5 hover:border-white/10 transition-colors">
+    <div className="bg-[#191917] border border-white/5 rounded-xl p-5 hover:border-white/10 transition-colors">
       <div
         className="w-10 h-10 rounded-lg flex items-center justify-center mb-3"
         style={{ background: `${color}22`, color }}
@@ -571,13 +571,13 @@ function InfoCard({ icon: Icon, color, title, desc }) {
         <Icon className="h-5 w-5" />
       </div>
       <div className="font-semibold text-white mb-1">{title}</div>
-      <p className="text-[13px] text-[#8B7E9F] leading-relaxed">{desc}</p>
+      <p className="text-[13px] text-[#8E8B82] leading-relaxed">{desc}</p>
     </div>
   )
 }
 
 /* =========================================================
- *                  STEP 3 — ANALYZING
+ *                  STEP 3: ANALYZING
  * ========================================================= */
 function AnalyzingStep({ handle, analyzing, isMaintainer }) {
   const maintainerMessages = [
@@ -593,7 +593,7 @@ function AnalyzingStep({ handle, analyzing, isMaintainer }) {
     'Scanning commit patterns…',
     'Measuring PR acceptance rate…',
     'Detecting tech stack…',
-    'Consulting MergeShip AI mentor…',
+    'Estimating your starting level…',
   ]
   
   const messages = isMaintainer ? maintainerMessages : contributorMessages
@@ -610,15 +610,15 @@ function AnalyzingStep({ handle, analyzing, isMaintainer }) {
       exit={{ opacity: 0 }}
       className="max-w-3xl mx-auto px-6 md:px-10 py-24 md:py-32"
     >
-      <div className="bg-[#1E1826] border border-white/5 rounded-3xl p-10 md:p-14 text-center animate-fade-in relative overflow-hidden">
-        <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#9333EA]/20 blur-3xl" />
-        <div className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-[#D8B4FE]/20 blur-3xl" />
+      <div className="bg-[#191917] border border-white/5 rounded-3xl p-10 md:p-14 text-center animate-fade-in relative overflow-hidden">
+        <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#DB6D28]/20 blur-3xl" />
+        <div className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-[#FFA657]/20 blur-3xl" />
 
         <div className="relative">
-          <div className="mx-auto w-16 h-16 rounded-full bg-[#2A2136] flex items-center justify-center mb-6 animate-spin-slow">
-            <Brain className="h-7 w-7 text-[#D8B4FE]" />
+          <div className="mx-auto w-16 h-16 rounded-full bg-[#262624] flex items-center justify-center mb-6 animate-spin-slow">
+            <Brain className="h-7 w-7 text-[#FFA657]" />
           </div>
-          <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#D8B4FE] mb-3">
+          <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#FFA657] mb-3">
             {isMaintainer ? 'Preparing Setup' : 'AI Brain Scan'}
           </div>
           <h2
@@ -631,24 +631,23 @@ function AnalyzingStep({ handle, analyzing, isMaintainer }) {
               <>Analyzing <span className="gradient-text">{handle || 'your profile'}</span>…</>
             )}
           </h2>
-          <p className="text-[14px] text-[#8B7E9F] max-w-md mx-auto mb-10">
+          <p className="text-[14px] text-[#8E8B82] max-w-md mx-auto mb-10">
             {isMaintainer 
               ? 'Preparing your maintainer command center and connecting to your repositories.'
               : 'Crunching commits, PRs, languages and repository signals to build your tailored learning path.'}
           </p>
 
-          <div className="w-full h-3 rounded-full bg-[#2A2136] overflow-hidden">
+          <div className="w-full h-3 rounded-full bg-[#262624] overflow-hidden">
             <div
               className="h-full rounded-full animate-pulse-bar"
               style={{
-                background: 'linear-gradient(90deg, #9333EA, #D8B4FE)',
-                boxShadow: '0 0 18px rgba(216,180,254,0.45)',
+                background: '#F0883E',
               }}
             />
           </div>
 
-          <div className="mt-6 h-6 flex items-center justify-center gap-2 text-[13px] text-[#A0A0C0]">
-            <Loader2 className="h-4 w-4 animate-spin text-[#D8B4FE]" />
+          <div className="mt-6 h-6 flex items-center justify-center gap-2 text-[13px] text-[#A5A299]">
+            <Loader2 className="h-4 w-4 animate-spin text-[#FFA657]" />
             <span className="transition-opacity">{messages[idx]}</span>
           </div>
         </div>
@@ -658,7 +657,7 @@ function AnalyzingStep({ handle, analyzing, isMaintainer }) {
 }
 
 /* =========================================================
- *                  STEP 4 — ASSESSMENT
+ *                  STEP 4: ASSESSMENT
  * ========================================================= */
 function AssessmentStep({ analysis, handle, onChoosePath }) {
   const stats = analysis.stats || {}
@@ -674,7 +673,7 @@ function AssessmentStep({ analysis, handle, onChoosePath }) {
   ]
 
   const levelColor =
-    level === 'EXPERT' ? '#F472B6' : level === 'INTERMEDIATE' ? '#67E8F9' : '#4ADE80'
+    level === 'EXPERT' ? '#D4A373' : level === 'INTERMEDIATE' ? '#8FD0C0' : '#56D364'
 
   return (
     <motion.section
@@ -685,7 +684,7 @@ function AssessmentStep({ analysis, handle, onChoosePath }) {
     >
       {/* Timeline */}
       <aside className="hidden md:block relative animate-fade-in">
-        <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#8B7E9F] mb-6">
+        <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#8E8B82] mb-6">
           Your Journey
         </div>
         <div className="relative pl-6">
@@ -695,22 +694,22 @@ function AssessmentStep({ analysis, handle, onChoosePath }) {
               <div
                 className={`absolute -left-6 top-1 w-[18px] h-[18px] rounded-full flex items-center justify-center ${
                   t.state === 'done'
-                    ? 'bg-[#D8B4FE]'
+                    ? 'bg-[#FFA657]'
                     : t.state === 'active'
-                    ? 'bg-[#D8B4FE] ring-4 ring-[#D8B4FE]/25'
-                    : 'bg-[#2A2136] border border-white/10'
+                    ? 'bg-[#FFA657] ring-4 ring-[#FFA657]/25'
+                    : 'bg-[#262624] border border-white/10'
                 }`}
               >
                 {t.state === 'done' && (
-                  <CheckCircle2 className="h-3 w-3 text-[#15111A]" />
+                  <CheckCircle2 className="h-3 w-3 text-[#121211]" />
                 )}
                 {t.state === 'active' && (
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#15111A]" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#121211]" />
                 )}
               </div>
               <div
                 className={`text-[13px] leading-tight ${
-                  t.state === 'pending' ? 'text-[#8B7E9F]' : 'text-white'
+                  t.state === 'pending' ? 'text-[#8E8B82]' : 'text-white'
                 }`}
               >
                 {t.label}
@@ -723,7 +722,7 @@ function AssessmentStep({ analysis, handle, onChoosePath }) {
       {/* Main */}
       <div className="space-y-8">
         <div className="animate-fade-in">
-          <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#D8B4FE] mb-2">
+          <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#FFA657] mb-2">
             AI Assessment Complete
           </div>
           <h2
@@ -732,7 +731,7 @@ function AssessmentStep({ analysis, handle, onChoosePath }) {
           >
             Level up your open-source career
           </h2>
-          <p className="text-[14px] text-[#8B7E9F] max-w-xl">
+          <p className="text-[14px] text-[#8E8B82] max-w-xl">
             Based on <span className="text-white font-semibold">@{handle}</span>’s
             public activity, here’s your current snapshot and recommended paths.
           </p>
@@ -740,37 +739,37 @@ function AssessmentStep({ analysis, handle, onChoosePath }) {
 
         {/* Score card */}
         <div
-          className="bg-[#1E1826] border border-white/5 rounded-2xl p-8 grid md:grid-cols-[220px_1fr] gap-8 items-center animate-fade-in"
+          className="bg-[#191917] border border-white/5 rounded-2xl p-8 grid md:grid-cols-[220px_1fr] gap-8 items-center animate-fade-in"
           style={{ animationDelay: '120ms' }}
         >
           <ScoreRing score={score} level={level} levelColor={levelColor} />
           <div>
-            <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#8B7E9F] mb-4">
+            <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#8E8B82] mb-4">
               Signal Breakdown
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <StatBar label="Account Age" value={`${stats.ageYears || 0}y`} pct={Math.min(((stats.ageYears || 0) / 5) * 100, 100)} color="#A78BFA" />
-              <StatBar label="Repo Count" value={String(stats.repoCount || 0)} pct={Math.min(((stats.repoCount || 0) / 30) * 100, 100)} color="#67E8F9" />
-              <StatBar label="Commits" value={(stats.commits || 0).toLocaleString()} pct={Math.min(((stats.commits || 0) / 1000) * 100, 100)} color="#F472B6" />
-              <StatBar label="PR Acceptance" value={`${stats.prRate || 0}%`} pct={stats.prRate || 0} color="#4ADE80" />
+              <StatBar label="Account Age" value={`${stats.ageYears || 0}y`} pct={Math.min(((stats.ageYears || 0) / 5) * 100, 100)} color="#F0883E" />
+              <StatBar label="Repo Count" value={String(stats.repoCount || 0)} pct={Math.min(((stats.repoCount || 0) / 30) * 100, 100)} color="#8FD0C0" />
+              <StatBar label="Commits" value={(stats.commits || 0).toLocaleString()} pct={Math.min(((stats.commits || 0) / 1000) * 100, 100)} color="#D4A373" />
+              <StatBar label="PR Acceptance" value={`${stats.prRate || 0}%`} pct={stats.prRate || 0} color="#56D364" />
             </div>
           </div>
         </div>
 
         {/* Learning paths */}
         <div className="animate-fade-in" style={{ animationDelay: '220ms' }}>
-          <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#D8B4FE] mb-4">
+          <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#FFA657] mb-4">
             Recommended Learning Paths
           </div>
           <div className="grid md:grid-cols-2 gap-4">
             {paths.map((p, i) => {
               const Icon = ICON_MAP[p.icon] || Brain
-              const accent = i === 0 ? '#A78BFA' : '#67E8F9'
+              const accent = i === 0 ? '#F0883E' : '#8FD0C0'
               return (
                 <button
                   key={p.title + i}
                   onClick={onChoosePath}
-                  className="group text-left bg-[#1E1826] border border-white/5 hover:border-[#D8B4FE]/40 rounded-2xl p-6 transition-all hover:-translate-y-0.5"
+                  className="group text-left bg-[#191917] border border-white/5 hover:border-[#FFA657]/40 rounded-2xl p-6 transition-all hover:-translate-y-0.5"
                 >
                   <div
                     className="w-11 h-11 rounded-lg flex items-center justify-center mb-4"
@@ -778,7 +777,7 @@ function AssessmentStep({ analysis, handle, onChoosePath }) {
                   >
                     <Icon className="h-5 w-5" />
                   </div>
-                  <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#8B7E9F] mb-1">
+                  <div className="text-[11px] tracking-[0.2em] uppercase font-bold text-[#8E8B82] mb-1">
                     AI-Recommended Path
                   </div>
                   <h3
@@ -787,10 +786,10 @@ function AssessmentStep({ analysis, handle, onChoosePath }) {
                   >
                     {p.title}
                   </h3>
-                  <p className="text-[13px] text-[#8B7E9F] leading-relaxed mb-4">
+                  <p className="text-[13px] text-[#8E8B82] leading-relaxed mb-4">
                     {p.desc}
                   </p>
-                  <div className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#D8B4FE]">
+                  <div className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#FFA657]">
                     Start this path
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
@@ -824,13 +823,13 @@ function ScoreRing({ score, level, levelColor }) {
         />
         <defs>
           <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#A78BFA" />
-            <stop offset="100%" stopColor="#67E8F9" />
+            <stop offset="0%" stopColor="#F0883E" />
+            <stop offset="100%" stopColor="#8FD0C0" />
           </linearGradient>
         </defs>
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <div className="text-[10px] tracking-[0.25em] uppercase text-[#8B7E9F]">Score</div>
+        <div className="text-[10px] tracking-[0.25em] uppercase text-[#8E8B82]">Score</div>
         <div className="text-5xl font-extrabold stat-number leading-none">{score}</div>
         <div
           className="mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-[0.15em]"
@@ -851,7 +850,7 @@ function StatBar({ label, value, pct, color }) {
   return (
     <div>
       <div className="flex items-baseline justify-between mb-1">
-        <span className="text-[10px] tracking-[0.2em] uppercase font-bold text-[#8B7E9F]">
+        <span className="text-[10px] tracking-[0.2em] uppercase font-bold text-[#8E8B82]">
           {label}
         </span>
         <span className="text-[13px] font-bold text-white">{value}</span>
@@ -872,7 +871,7 @@ function StatBar({ label, value, pct, color }) {
 }
 
 /* =========================================================
- *                  STEP 5 — COURSE
+ *                  STEP 5: COURSE
  * ========================================================= */
 function CourseStep({ level, onStart }) {
   const steps = [
@@ -881,21 +880,21 @@ function CourseStep({ level, onStart }) {
       icon: Target,
       title: 'Clear the Board',
       desc: 'Pick AI-matched issues and ship your first merged PR this week.',
-      color: '#A78BFA',
+      color: '#F0883E',
     },
     {
       n: 2,
       icon: Zap,
       title: 'Earn XP & Badges',
       desc: 'Every merged PR powers your profile, unlocks badges and fuels streaks.',
-      color: '#67E8F9',
+      color: '#8FD0C0',
     },
     {
       n: 3,
       icon: TrendingUp,
       title: 'Level Up',
       desc: 'Climb from Novice to Expert, unlock guilds and earn mentor pairings.',
-      color: '#F472B6',
+      color: '#D4A373',
     },
   ]
 
@@ -912,18 +911,18 @@ function CourseStep({ level, onStart }) {
         {/* Celebration badge */}
         <div className="flex justify-center mb-8 animate-fade-in">
           <div
-            className="relative rotate-[-4deg] bg-gradient-to-br from-[#7C3AED] to-[#06B6D4] rounded-2xl px-7 py-5 flex items-center gap-4 text-left"
-            style={{ boxShadow: '0 20px 60px rgba(124,58,237,0.45)' }}
+            className="relative rotate-[-4deg] bg-[#F0883E] rounded-2xl px-7 py-5 flex items-center gap-4 text-left"
+            style={{ boxShadow: '0 16px 40px rgba(0,0,0,0.45)' }}
           >
-            <div className="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center">
-              <Trophy className="h-6 w-6 text-[#FDE68A]" />
+            <div className="w-12 h-12 rounded-xl bg-black/15 flex items-center justify-center">
+              <Trophy className="h-6 w-6 text-[#121211]" />
             </div>
             <div>
-              <div className="text-[10px] tracking-[0.25em] uppercase font-bold text-white/80">
+              <div className="text-[10px] tracking-[0.25em] uppercase font-bold text-[#121211]/70">
                 Achievement Unlocked
               </div>
               <div
-                className="text-xl font-extrabold text-white"
+                className="text-xl font-extrabold text-[#121211]"
                 style={{ fontFamily: 'Outfit, sans-serif' }}
               >
                 {level === 'EXPERT' ? 'Level 5 UNLOCKED' : level === 'INTERMEDIATE' ? 'Level 3 UNLOCKED' : 'Level 1 UNLOCKED'}
@@ -939,7 +938,7 @@ function CourseStep({ level, onStart }) {
           Welcome to Your <span className="gradient-text">Open-Source Journey</span>
         </h1>
         <p
-          className="text-[15px] text-[#8B7E9F] max-w-xl mx-auto mb-14 animate-fade-in"
+          className="text-[15px] text-[#8E8B82] max-w-xl mx-auto mb-14 animate-fade-in"
           style={{ animationDelay: '200ms' }}
         >
           MergeShip turns your GitHub grind into a clear, rewarding loop.
@@ -950,7 +949,7 @@ function CourseStep({ level, onStart }) {
           {steps.map((s, i) => (
             <div
               key={s.n}
-              className="bg-[#1E1826] border border-white/5 rounded-2xl p-6 text-left animate-fade-in"
+              className="bg-[#191917] border border-white/5 rounded-2xl p-6 text-left animate-fade-in"
               style={{ animationDelay: `${280 + i * 100}ms` }}
             >
               <div className="flex items-center justify-between mb-5">
@@ -973,7 +972,7 @@ function CourseStep({ level, onStart }) {
               >
                 {s.title}
               </h3>
-              <p className="text-[13px] text-[#8B7E9F] leading-relaxed">{s.desc}</p>
+              <p className="text-[13px] text-[#8E8B82] leading-relaxed">{s.desc}</p>
             </div>
           ))}
         </div>
