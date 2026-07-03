@@ -76,7 +76,7 @@ async function updateAppwriteUserStats(handle, data) {
       DATABASE_ID, COLLECTION_ID, ID.unique(), payload
     )
   } catch (e) {
-    // DB not configured — log and move on
+    // DB not configured: log and move on
     console.warn('[appwrite cache] skipped:', e?.message || e)
     return null
   }
