@@ -8,9 +8,9 @@ import {
 } from '@/app/(contributor)/dashboard/actions'
 
 const BUCKETS = [
-  { key: 'EASY',   label: 'Easy Pickings',     color: '#4ADE80', glow: 'rgba(74,222,128,0.35)',  tag: 'badge-easy' },
-  { key: 'MEDIUM', label: 'Standard Quests',   color: '#FACC15', glow: 'rgba(250,204,21,0.35)', tag: 'badge-medium' },
-  { key: 'HARD',   label: 'Elite Challenges',  color: '#EF4444', glow: 'rgba(239,68,68,0.35)',   tag: 'badge-hard' },
+  { key: 'EASY',   label: 'Easy Pickings',     color: '#56D364', glow: 'rgba(86,211,100,0.35)',  tag: 'badge-easy' },
+  { key: 'MEDIUM', label: 'Standard Quests',   color: '#E3B341', glow: 'rgba(227,179,65,0.35)', tag: 'badge-medium' },
+  { key: 'HARD',   label: 'Elite Challenges',  color: '#F85149', glow: 'rgba(248,81,73,0.35)',   tag: 'badge-hard' },
 ]
 
 export default function IssueFeed({ handle, userLevel = 'L1 Beginner', forceSync = false }) {
@@ -68,10 +68,10 @@ export default function IssueFeed({ handle, userLevel = 'L1 Beginner', forceSync
   }, [repos, filter])
 
   return (
-    <div className="bg-[#1E1826] border border-white/5 rounded-2xl p-6 md:p-8">
+    <div className="bg-[#191917] border border-white/5 rounded-2xl p-6 md:p-8">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div>
-          <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#606080] mb-2">
+          <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63] mb-2">
             AI-Matched Quests
           </div>
           <h2
@@ -111,29 +111,29 @@ function RepoPicker({ repo, open, setOpen, filter, setFilter, filteredRepos, onS
     <div className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 bg-[#15111A] border border-white/5 rounded-lg px-3 py-2 text-[13px] hover:border-white/15 transition-colors min-w-[220px] max-w-[300px]"
+        className="flex items-center gap-2 bg-[#121211] border border-white/5 rounded-lg px-3 py-2 text-[13px] hover:border-white/15 transition-colors min-w-[220px] max-w-[300px]"
       >
-        <Search className="h-3.5 w-3.5 text-[#8B7E9F]" />
+        <Search className="h-3.5 w-3.5 text-[#8E8B82]" />
         <span className="truncate flex-1 text-left">{repo || 'Select a repository'}</span>
-        <ChevronDown className="h-3.5 w-3.5 text-[#8B7E9F]" />
+        <ChevronDown className="h-3.5 w-3.5 text-[#8E8B82]" />
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-[340px] bg-[#15111A] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-20">
+        <div className="absolute right-0 mt-2 w-[340px] bg-[#121211] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-20">
           <div className="p-2 border-b border-white/5">
             <input
               autoFocus
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               placeholder="Search repos…"
-              className="w-full bg-transparent text-[13px] px-2 py-1.5 outline-none placeholder-[#606080]"
+              className="w-full bg-transparent text-[13px] px-2 py-1.5 outline-none placeholder-[#6E6B63]"
             />
           </div>
           <div className="max-h-[300px] overflow-y-auto">
             {loadingRepos && (
-              <div className="px-3 py-4 text-[12px] text-[#8B7E9F]">Loading repositories…</div>
+              <div className="px-3 py-4 text-[12px] text-[#8E8B82]">Loading repositories…</div>
             )}
             {!loadingRepos && filteredRepos.length === 0 && (
-              <div className="px-3 py-4 text-[12px] text-[#8B7E9F]">No repos found</div>
+              <div className="px-3 py-4 text-[12px] text-[#8E8B82]">No repos found</div>
             )}
             {filteredRepos.map((r) => (
               <button
@@ -142,8 +142,8 @@ function RepoPicker({ repo, open, setOpen, filter, setFilter, filteredRepos, onS
                 className="w-full text-left px-3 py-2 hover:bg-white/5 flex items-center justify-between gap-3"
               >
                 <span className="truncate text-[13px]">{r.label}</span>
-                <span className="text-[10px] text-[#8B7E9F]">
-                  {r.language || '—'} · {r.openIssues || 0} open
+                <span className="text-[10px] text-[#8E8B82]">
+                  {r.language || 'Unknown'} · {r.openIssues || 0} open
                 </span>
               </button>
             ))}
@@ -156,19 +156,19 @@ function RepoPicker({ repo, open, setOpen, filter, setFilter, filteredRepos, onS
 
 function Bucket({ bucket, items }) {
   return (
-    <div className="bg-[#15111A] border border-white/5 rounded-xl p-4">
+    <div className="bg-[#121211] border border-white/5 rounded-xl p-4">
       <div className="flex items-center gap-2 mb-4">
         <span
           className="inline-block w-2 h-2 rounded-full"
           style={{ background: bucket.color, boxShadow: `0 0 8px ${bucket.glow}` }}
         />
-        <span className="text-[10px] font-black uppercase tracking-[0.22em] text-[#F8F8FF]">
+        <span className="text-[10px] font-black uppercase tracking-[0.22em] text-[#EDEBE4]">
           {bucket.label}
         </span>
-        <span className="ml-auto text-[10px] text-[#606080]">{items.length}</span>
+        <span className="ml-auto text-[10px] text-[#6E6B63]">{items.length}</span>
       </div>
       {items.length === 0 ? (
-        <div className="text-[12px] text-[#606080] text-center py-10">
+        <div className="text-[12px] text-[#6E6B63] text-center py-10">
           No quests in this tier right now.
         </div>
       ) : (
@@ -188,34 +188,34 @@ function IssueCard({ issue, bucket }) {
       href={issue.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="block group bg-[#1E1826] border border-white/5 hover:border-white/15 rounded-xl p-4 transition-all hover:-translate-y-0.5"
+      className="block group bg-[#191917] border border-white/5 hover:border-white/15 rounded-xl p-4 transition-all hover:-translate-y-0.5"
     >
       <div className="flex items-start justify-between gap-2 mb-2">
-        <span className="text-[10px] text-[#606080] truncate">{issue.repo} · #{issue.number}</span>
+        <span className="text-[10px] text-[#6E6B63] truncate">{issue.repo} · #{issue.number}</span>
         <span className={`text-[9px] px-2 py-0.5 rounded-full font-bold ${bucket.tag}`}>
           {issue.difficulty}
         </span>
       </div>
-      <h3 className="text-[13px] font-semibold text-[#F8F8FF] leading-snug mb-3 line-clamp-2">
+      <h3 className="text-[13px] font-semibold text-[#EDEBE4] leading-snug mb-3 line-clamp-2">
         {issue.title}
       </h3>
       <div className="flex items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-3 text-[11px] text-[#8B7E9F]">
-          <span className="flex items-center gap-1 font-bold text-[#D8B4FE]">
+        <div className="flex items-center gap-3 text-[11px] text-[#8E8B82]">
+          <span className="flex items-center gap-1 font-bold text-[#FFA657]">
             <Zap className="h-3 w-3" /> {issue.xp} XP
           </span>
           <span className="flex items-center gap-1">
             <Clock className="h-3 w-3" /> {issue.time}
           </span>
         </div>
-        <ExternalLink className="h-3.5 w-3.5 text-[#606080] group-hover:text-[#D8B4FE] transition-colors" />
+        <ExternalLink className="h-3.5 w-3.5 text-[#6E6B63] group-hover:text-[#FFA657] transition-colors" />
       </div>
       {issue.labels?.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mb-2">
           {issue.labels.slice(0, 3).map((l) => (
             <span
               key={l}
-              className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-[#8B7E9F]"
+              className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-[#8E8B82]"
             >
               <Tag className="h-2.5 w-2.5" /> {l}
             </span>
@@ -223,7 +223,7 @@ function IssueCard({ issue, bucket }) {
         </div>
       )}
       {issue.highlight && (
-        <div className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#67E8F9] bg-[#67E8F9]/10 border border-[#67E8F9]/25 px-2 py-1 rounded-full">
+        <div className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#8FD0C0] bg-[#8FD0C0]/10 border border-[#8FD0C0]/25 px-2 py-1 rounded-full">
           <Sparkles className="h-2.5 w-2.5" /> {issue.highlight}
         </div>
       )}
@@ -235,7 +235,7 @@ function SkeletonColumns() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
       {[0,1,2].map((i) => (
-        <div key={i} className="bg-[#15111A] border border-white/5 rounded-xl p-4 animate-pulse">
+        <div key={i} className="bg-[#121211] border border-white/5 rounded-xl p-4 animate-pulse">
           <div className="h-3 w-24 bg-white/5 rounded mb-4" />
           {[0,1,2].map((j) => (
             <div key={j} className="h-24 bg-white/5 rounded-lg mb-3" />
