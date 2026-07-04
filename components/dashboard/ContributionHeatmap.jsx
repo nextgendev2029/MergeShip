@@ -5,10 +5,10 @@ import { getContributionData } from '@/app/(contributor)/dashboard/actions'
 
 const LEVEL_COLORS = [
   'rgba(255,255,255,0.03)',     // 0
-  'rgba(124,58,237,0.25)',       // 1
-  'rgba(124,58,237,0.55)',       // 2
-  'rgba(167,139,250,0.85)',      // 3
-  'rgba(216,180,254,1)',         // 4
+  'rgba(240,136,62,0.25)',       // 1
+  'rgba(240,136,62,0.55)',       // 2
+  'rgba(240,136,62,0.85)',      // 3
+  'rgba(255,166,87,1)',         // 4
 ]
 
 export default function ContributionHeatmap({ handle, forceSync = false }) {
@@ -37,10 +37,10 @@ export default function ContributionHeatmap({ handle, forceSync = false }) {
   const months = useMemo(() => monthLabels(data?.contributions || []), [data])
 
   return (
-    <div className="bg-[#1E1826] border border-white/5 rounded-2xl p-6 md:p-8">
+    <div className="bg-[#191917] border border-white/5 rounded-2xl p-6 md:p-8">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6">
         <div>
-          <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#606080] mb-2">
+          <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63] mb-2">
             Contribution Activity
           </div>
           <h2
@@ -62,7 +62,7 @@ export default function ContributionHeatmap({ handle, forceSync = false }) {
               {months.map((m, i) => (
                 <span
                   key={i}
-                  className="text-[10px] text-[#606080] font-semibold"
+                  className="text-[10px] text-[#6E6B63] font-semibold"
                   style={{ width: 52 }}
                 >
                   {m || ''}
@@ -71,7 +71,7 @@ export default function ContributionHeatmap({ handle, forceSync = false }) {
             </div>
             <div className="flex gap-[3px]">
               {/* Day labels column */}
-              <div className="flex flex-col gap-[3px] mr-1 text-[9px] text-[#606080] font-semibold pr-1">
+              <div className="flex flex-col gap-[3px] mr-1 text-[9px] text-[#6E6B63] font-semibold pr-1">
                 {['', 'Mon', '', 'Wed', '', 'Fri', ''].map((d, i) => (
                   <span key={i} style={{ height: 12, lineHeight: '12px' }}>{d}</span>
                 ))}
@@ -102,9 +102,9 @@ export default function ContributionHeatmap({ handle, forceSync = false }) {
             </div>
 
             {hover && (
-              <div className="absolute top-0 right-0 translate-y-[-120%] bg-[#15111A] border border-white/10 px-3 py-1.5 rounded-lg text-[11px] shadow-xl">
-                <div className="text-[#D8B4FE] font-bold">{hover.count} contribution{hover.count === 1 ? '' : 's'}</div>
-                <div className="text-[#8B7E9F]">{hover.date}</div>
+              <div className="absolute top-0 right-0 translate-y-[-120%] bg-[#121211] border border-white/10 px-3 py-1.5 rounded-lg text-[11px] shadow-xl">
+                <div className="text-[#FFA657] font-bold">{hover.count} contribution{hover.count === 1 ? '' : 's'}</div>
+                <div className="text-[#8E8B82]">{hover.date}</div>
               </div>
             )}
           </div>
@@ -116,7 +116,7 @@ export default function ContributionHeatmap({ handle, forceSync = false }) {
 
 function Legend() {
   return (
-    <div className="flex items-center gap-2 text-[10px] text-[#8B7E9F]">
+    <div className="flex items-center gap-2 text-[10px] text-[#8E8B82]">
       <span>Less</span>
       {LEVEL_COLORS.map((c, i) => (
         <span
