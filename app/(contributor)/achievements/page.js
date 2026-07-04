@@ -104,8 +104,8 @@ export default function AchievementsPage() {
   if (resolving) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#A0A0C0]">
-          <Loader2 className="h-5 w-5 animate-spin text-[#D8B4FE]" />
+        <div className="flex items-center gap-3 text-[#A5A299]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#FFA657]" />
           <span>Resolving your GitHub identity…</span>
         </div>
       </div>
@@ -115,10 +115,10 @@ export default function AchievementsPage() {
   if (!handle) {
     return (
       <div className="min-h-screen flex items-center justify-center px-6">
-        <div className="text-center bg-[#1E1826] border border-white/5 rounded-2xl p-10 max-w-md">
-          <Github className="h-8 w-8 mx-auto text-[#D8B4FE] mb-3" />
+        <div className="text-center bg-[#191917] border border-white/5 rounded-2xl p-10 max-w-md">
+          <Github className="h-8 w-8 mx-auto text-[#FFA657] mb-3" />
           <h2 className="text-lg font-extrabold mb-2">No GitHub handle found</h2>
-          <p className="text-[13px] text-[#8B7E9F] mb-5">Head to the dashboard first to connect your profile.</p>
+          <p className="text-[13px] text-[#8E8B82] mb-5">Head to the dashboard first to connect your profile.</p>
           <button onClick={() => router.push('/dashboard')} className="btn-primary">Go to Dashboard</button>
         </div>
       </div>
@@ -148,7 +148,7 @@ export default function AchievementsPage() {
                   <BadgeTile key={b.id} badge={b} onOpen={() => b.unlocked && openCelebration(b)} />
                 ))}
                 {data.badges.length === 0 && (
-                  <div className="col-span-full text-[13px] text-[#606080] py-10 text-center">
+                  <div className="col-span-full text-[13px] text-[#6E6B63] py-10 text-center">
                     Ship more PRs to start earning badges.
                   </div>
                 )}
@@ -199,33 +199,33 @@ function SummaryGrid({ summary }) {
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
       <SummaryCard
         icon={Trophy}
-        color="#A78BFA"
+        color="#F0883E"
         label="Unlocked"
         value={`${summary.unlocked} / ${summary.total}`}
       />
       <SummaryCard
         icon={Target}
-        color="#67E8F9"
+        color="#8FD0C0"
         label="Remaining"
         value={`${summary.total - summary.unlocked}`}
       />
       <SummaryCard
         icon={Award}
-        color="#FBBF24"
+        color="#E3B341"
         label="Badges Earned"
         value={`${summary.badgesEarned} / ${summary.totalBadges}`}
       />
-      <div className="bg-[#1E1826] border border-white/5 rounded-2xl p-5">
+      <div className="bg-[#191917] border border-white/5 rounded-2xl p-5">
         <div className="flex items-center justify-between mb-3">
-          <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#606080]">
+          <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63]">
             Overall Mastery
           </div>
-          <div className="text-[11px] font-bold text-[#D8B4FE]">{summary.masteryPct}%</div>
+          <div className="text-[11px] font-bold text-[#FFA657]">{summary.masteryPct}%</div>
         </div>
         <div className="xp-bar">
           <div className="xp-bar-fill" style={{ width: `${Math.max(4, summary.masteryPct)}%` }} />
         </div>
-        <div className="mt-3 text-[11px] text-[#8B7E9F]">Climb from novice to legend.</div>
+        <div className="mt-3 text-[11px] text-[#8E8B82]">Climb from novice to legend.</div>
       </div>
     </div>
   )
@@ -233,11 +233,11 @@ function SummaryGrid({ summary }) {
 
 function SummaryCard({ icon: Icon, color, label, value }) {
   return (
-    <div className="bg-[#1E1826] border border-white/5 rounded-2xl p-5 relative overflow-hidden">
+    <div className="bg-[#191917] border border-white/5 rounded-2xl p-5 relative overflow-hidden">
       <div className="absolute -top-10 -right-10 w-28 h-28 rounded-full blur-3xl" style={{ background: `${color}22` }} />
       <div className="relative">
         <div className="flex items-center justify-between mb-3">
-          <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#606080]">
+          <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63]">
             {label}
           </div>
           <div
@@ -260,7 +260,7 @@ function Section({ title, caption, children }) {
         <h2 className="text-xl md:text-2xl font-bold" style={{ fontFamily: 'Outfit, sans-serif' }}>
           {title}
         </h2>
-        <div className="text-[11px] text-[#606080] uppercase tracking-widest font-bold">{caption}</div>
+        <div className="text-[11px] text-[#6E6B63] uppercase tracking-widest font-bold">{caption}</div>
       </div>
       {children}
     </div>
@@ -269,7 +269,7 @@ function Section({ title, caption, children }) {
 
 function EmptyHint({ text }) {
   return (
-    <div className="bg-[#1E1826] border border-white/5 rounded-2xl p-8 text-center text-[13px] text-[#8B7E9F]">
+    <div className="bg-[#191917] border border-white/5 rounded-2xl p-8 text-center text-[13px] text-[#8E8B82]">
       {text}
     </div>
   )
@@ -295,7 +295,7 @@ function BadgeTile({ badge, onOpen }) {
       }`}
       style={{ background: gradient }}
     >
-      <div className="relative w-full h-full rounded-3xl bg-[#15111A] flex flex-col items-center justify-center text-center overflow-hidden group">
+      <div className="relative w-full h-full rounded-3xl bg-[#121211] flex flex-col items-center justify-center text-center overflow-hidden group">
         <div
           className="absolute inset-0 opacity-20"
           style={{ background: `radial-gradient(circle at 50% 30%, ${color}66, transparent 60%)` }}
@@ -303,7 +303,7 @@ function BadgeTile({ badge, onOpen }) {
 
         {!locked && (
           <>
-            <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#4ADE80] status-online" />
+            <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#56D364] status-online" />
             <div
               className="absolute top-2 left-2 w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
               aria-label="Celebrate"
@@ -342,26 +342,26 @@ function BadgeTile({ badge, onOpen }) {
 function MilestoneCard({ ach }) {
   return (
     <div
-      className="rounded-2xl p-6 border border-[#D8B4FE]/25 transition-card"
+      className="rounded-2xl p-6 border border-[#FFA657]/25 transition-card"
       style={{
         background:
-          'linear-gradient(135deg, #1A1A2E 0%, #0D0D1A 100%)',
+          'linear-gradient(135deg, #1C1C1A 0%, #121211 100%)',
       }}
     >
       <div className="flex items-start justify-between mb-4">
         <div className="text-3xl">{ach.emoji}</div>
-        <div className="text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded-full bg-[#D8B4FE]/15 text-[#D8B4FE] border border-[#D8B4FE]/30">
+        <div className="text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded-full bg-[#FFA657]/15 text-[#FFA657] border border-[#FFA657]/30">
           +{ach.xpReward} XP
         </div>
       </div>
       <h3 className="text-[15px] font-bold mb-1" style={{ fontFamily: 'Outfit, sans-serif' }}>
         {ach.title}
       </h3>
-      <p className="text-[12px] text-[#8B7E9F] mb-4">{ach.description}</p>
+      <p className="text-[12px] text-[#8E8B82] mb-4">{ach.description}</p>
       <div className="xp-bar"><div className="xp-bar-fill" style={{ width: '100%' }} /></div>
       <div className="mt-2 flex items-center justify-between text-[11px]">
-        <span className="text-[#4ADE80] font-bold">Earned 100%</span>
-        <span className="text-[#606080]">{ach.progress} / {ach.target}</span>
+        <span className="text-[#56D364] font-bold">Earned 100%</span>
+        <span className="text-[#6E6B63]">{ach.progress} / {ach.target}</span>
       </div>
     </div>
   )
@@ -371,23 +371,23 @@ function MilestoneCard({ ach }) {
 function ProgressCard({ ach }) {
   const pct = Math.min(100, Math.round((ach.progress / ach.target) * 100))
   return (
-    <div className="bg-[#1E1826] border border-white/5 rounded-2xl p-6 opacity-80">
+    <div className="bg-[#191917] border border-white/5 rounded-2xl p-6 opacity-80">
       <div className="flex items-start justify-between mb-4">
         <div className="text-3xl" style={{ filter: 'grayscale(0.5)' }}>{ach.emoji}</div>
-        <div className="text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded-full bg-[#FBBF24]/10 text-[#FBBF24] border border-[#FBBF24]/25">
+        <div className="text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded-full bg-[#E3B341]/10 text-[#E3B341] border border-[#E3B341]/25">
           Reward +{ach.xpReward} XP
         </div>
       </div>
       <h3 className="text-[15px] font-bold mb-1" style={{ fontFamily: 'Outfit, sans-serif' }}>
         {ach.title}
       </h3>
-      <p className="text-[12px] text-[#8B7E9F] mb-4">{ach.description}</p>
+      <p className="text-[12px] text-[#8E8B82] mb-4">{ach.description}</p>
       <div className="xp-bar">
         <div className="xp-bar-fill" style={{ width: `${Math.max(4, pct)}%` }} />
       </div>
       <div className="mt-2 flex items-center justify-between text-[11px]">
-        <span className="text-[#D8B4FE] font-bold">{pct}%</span>
-        <span className="text-[#606080]">{ach.progress} / {ach.target}</span>
+        <span className="text-[#FFA657] font-bold">{pct}%</span>
+        <span className="text-[#6E6B63]">{ach.progress} / {ach.target}</span>
       </div>
     </div>
   )
@@ -397,7 +397,7 @@ function ProgressCard({ ach }) {
 function CelebrationModal({ badge, onClose }) {
   useEffect(() => {
     // Fire confetti bursts on mount
-    const colors = ['#A78BFA', '#67E8F9', '#FBBF24', '#F472B6']
+    const colors = ['#F0883E', '#8FD0C0', '#E3B341', '#D4A373']
     try {
       confetti({
         particleCount: 180,
@@ -444,7 +444,7 @@ function CelebrationModal({ badge, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 flex items-center justify-center p-6"
-      style={{ background: 'rgba(6,6,17,0.85)', backdropFilter: 'blur(12px)' }}
+      style={{ background: 'rgba(14,14,13,0.85)', backdropFilter: 'blur(12px)' }}
       onClick={onClose}
     >
       <motion.div
@@ -468,7 +468,7 @@ function CelebrationModal({ badge, onClose }) {
             className="w-44 h-44 rounded-full p-[4px] mx-auto"
             style={{ background: gradient, boxShadow: `0 0 60px ${color}55` }}
           >
-            <div className="w-full h-full rounded-full bg-[#0D0D1A] flex items-center justify-center relative overflow-hidden">
+            <div className="w-full h-full rounded-full bg-[#121211] flex items-center justify-center relative overflow-hidden">
               <div
                 className="absolute inset-0"
                 style={{ background: `radial-gradient(circle at 50% 30%, ${color}33, transparent 70%)` }}
@@ -478,7 +478,7 @@ function CelebrationModal({ badge, onClose }) {
           </div>
           <div
             className="absolute bottom-1 right-1 w-11 h-11 rounded-xl flex items-center justify-center border-2"
-            style={{ background: gradient, borderColor: '#0D0D1A', boxShadow: `0 6px 18px ${color}66` }}
+            style={{ background: gradient, borderColor: '#121211', boxShadow: `0 6px 18px ${color}66` }}
           >
             <Trophy className="h-5 w-5 text-white" />
           </div>
@@ -496,24 +496,24 @@ function CelebrationModal({ badge, onClose }) {
         >
           Magnificent!
         </h2>
-        <p className="text-[#A0A0C0] text-[14px] mb-2">
+        <p className="text-[#A5A299] text-[14px] mb-2">
           <span className="font-bold text-white">{badge.title}</span> Unlocked
         </p>
-        <p className="text-[13px] text-[#8B7E9F] mb-8 max-w-sm mx-auto">
+        <p className="text-[13px] text-[#8E8B82] mb-8 max-w-sm mx-auto">
           {badge.description}
         </p>
 
         <div className="flex items-center justify-center gap-3">
           <button
             onClick={share}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0D0D1A] font-bold text-[13px] hover:scale-105 transition-transform"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#121211] font-bold text-[13px] hover:scale-105 transition-transform"
           >
             <Share2 className="h-4 w-4" />
             Share Achievement
           </button>
           <button
             onClick={onClose}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-transparent border border-white/20 text-[#F8F8FF] font-bold text-[13px] hover:bg-white/10 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-transparent border border-white/20 text-[#EDEBE4] font-bold text-[13px] hover:bg-white/10 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Go Back
@@ -529,17 +529,17 @@ function SkeletonLayout() {
     <div className="space-y-10">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[0,1,2,3].map((i) => (
-          <div key={i} className="h-24 rounded-2xl bg-[#1E1826] border border-white/5 animate-pulse" />
+          <div key={i} className="h-24 rounded-2xl bg-[#191917] border border-white/5 animate-pulse" />
         ))}
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="aspect-square rounded-3xl bg-[#1E1826] border border-white/5 animate-pulse" />
+          <div key={i} className="aspect-square rounded-3xl bg-[#191917] border border-white/5 animate-pulse" />
         ))}
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="h-40 rounded-2xl bg-[#1E1826] border border-white/5 animate-pulse" />
+          <div key={i} className="h-40 rounded-2xl bg-[#191917] border border-white/5 animate-pulse" />
         ))}
       </div>
     </div>
