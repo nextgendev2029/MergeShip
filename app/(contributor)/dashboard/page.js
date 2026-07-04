@@ -76,8 +76,8 @@ export default function DashboardPage() {
   if (resolving) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#A0A0C0]">
-          <Loader2 className="h-5 w-5 animate-spin text-[#D8B4FE]" />
+        <div className="flex items-center gap-3 text-[#A5A299]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#FFA657]" />
           <span>Resolving your GitHub identity…</span>
         </div>
       </div>
@@ -89,24 +89,24 @@ export default function DashboardPage() {
       <div className="min-h-screen flex items-center justify-center px-6">
         <form
           onSubmit={submitHandle}
-          className="w-full max-w-md bg-[#1E1826] border border-white/5 rounded-2xl p-8 text-center"
+          className="w-full max-w-md bg-[#191917] border border-white/5 rounded-2xl p-8 text-center"
         >
-          <div className="w-12 h-12 mx-auto rounded-xl bg-[#D8B4FE]/20 border border-[#D8B4FE]/40 flex items-center justify-center mb-4">
-            <Github className="h-5 w-5 text-[#D8B4FE]" />
+          <div className="w-12 h-12 mx-auto rounded-xl bg-[#FFA657]/20 border border-[#FFA657]/40 flex items-center justify-center mb-4">
+            <Github className="h-5 w-5 text-[#FFA657]" />
           </div>
           <h2 className="text-xl font-extrabold mb-2" style={{ fontFamily: 'Outfit, sans-serif' }}>
             Pick a GitHub handle to explore
           </h2>
-          <p className="text-[13px] text-[#8B7E9F] mb-6">
-            Try any public username (e.g. <span className="text-[#D8B4FE]">torvalds</span>,{' '}
-            <span className="text-[#D8B4FE]">gaearon</span>,{' '}
-            <span className="text-[#D8B4FE]">sindresorhus</span>).
+          <p className="text-[13px] text-[#8E8B82] mb-6">
+            Try any public username (e.g. <span className="text-[#FFA657]">torvalds</span>,{' '}
+            <span className="text-[#FFA657]">gaearon</span>,{' '}
+            <span className="text-[#FFA657]">sindresorhus</span>).
           </p>
           <input
             value={promptInput}
             onChange={(e) => setPromptInput(e.target.value)}
             placeholder="github username"
-            className="w-full bg-[#15111A] border border-white/10 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#D8B4FE]/40 mb-4"
+            className="w-full bg-[#121211] border border-white/10 rounded-lg px-4 py-2.5 text-sm outline-none focus:border-[#FFA657]/40 mb-4"
           />
           <button type="submit" className="btn-primary w-full justify-center">
             Load Dashboard
@@ -142,7 +142,7 @@ export default function DashboardPage() {
           <SidebarWidgets handle={handle} />
         </div>
 
-        <footer className="mt-20 pt-8 border-t border-white/5 text-center text-[11px] text-[#606080] tracking-widest uppercase">
+        <footer className="mt-20 pt-8 border-t border-white/5 text-center text-[11px] text-[#6E6B63] tracking-widest uppercase">
           © {new Date().getFullYear()} MergeShip ·· Build together, level up faster.
         </footer>
       </div>
