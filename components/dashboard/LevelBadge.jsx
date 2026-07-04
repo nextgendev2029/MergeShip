@@ -28,7 +28,7 @@ export function LevelProgress({ levelInfo, className = '' }) {
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <LevelBadge level={level} size="lg" showName />
-          <span className="text-[11px] text-[#8B7E9F]">
+          <span className="text-[11px] text-[#8E8B82]">
             {level < 3 ? `${xpToNextLevel} XP to Level ${level + 1}` : 'Max Level'}
           </span>
         </div>
