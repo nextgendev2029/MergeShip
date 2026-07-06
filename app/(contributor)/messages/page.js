@@ -172,15 +172,15 @@ export default function MessagesPage() {
 
       <div className="flex h-[calc(100vh-80px)]">
         {/* Sidebar - Conversations List */}
-        <div className="w-80 border-r border-white/5 bg-[#0D0D15] flex flex-col">
+        <div className="w-80 border-r border-white/5 bg-[#121211] flex flex-col">
           {/* Search */}
           <div className="p-4 border-b border-white/5">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8B7E9F]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8E8B82]" />
               <input
                 type="text"
                 placeholder="Search conversations..."
-                className="w-full pl-10 pr-4 py-2 bg-[#1E1826] border border-white/5 rounded-lg text-[13px] text-white placeholder-[#8B7E9F] focus:outline-none focus:border-[#A78BFA]"
+                className="w-full pl-10 pr-4 py-2 bg-[#191917] border border-white/5 rounded-lg text-[13px] text-white placeholder-[#8E8B82] focus:outline-none focus:border-[#F0883E]"
               />
             </div>
           </div>
@@ -189,20 +189,20 @@ export default function MessagesPage() {
           <div className="flex-1 overflow-y-auto">
             {loading ? (
               <div className="flex items-center justify-center p-8">
-                <Loader2 className="h-6 w-6 animate-spin text-[#A78BFA]" />
+                <Loader2 className="h-6 w-6 animate-spin text-[#F0883E]" />
               </div>
             ) : conversations.length === 0 ? (
               <div className="p-8 text-center">
-                <p className="text-[13px] text-[#8B7E9F]">No conversations yet</p>
-                <p className="text-[11px] text-[#606080] mt-1">Start chatting with mentors!</p>
+                <p className="text-[13px] text-[#8E8B82]">No conversations yet</p>
+                <p className="text-[11px] text-[#6E6B63] mt-1">Start chatting with mentors!</p>
               </div>
             ) : (
               conversations.map((conv) => (
                 <button
                   key={conv.handle}
                   onClick={() => setSelectedConversation(conv)}
-                  className={`w-full p-4 border-b border-white/5 hover:bg-[#1E1826] transition-colors text-left ${
-                    selectedConversation?.handle === conv.handle ? 'bg-[#1E1826]' : ''
+                  className={`w-full p-4 border-b border-white/5 hover:bg-[#191917] transition-colors text-left ${
+                    selectedConversation?.handle === conv.handle ? 'bg-[#191917]' : ''
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -213,17 +213,17 @@ export default function MessagesPage() {
                         className="w-12 h-12 rounded-full"
                       />
                       {conv.unread && (
-                        <Circle className="absolute -top-1 -right-1 h-3 w-3 fill-[#4ADE80] text-[#4ADE80]" />
+                        <Circle className="absolute -top-1 -right-1 h-3 w-3 fill-[#56D364] text-[#56D364]" />
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[14px] font-bold text-[#F8F8FF]">@{conv.handle}</span>
-                        <span className="text-[10px] text-[#606080]">
+                        <span className="text-[14px] font-bold text-[#EDEBE4]">@{conv.handle}</span>
+                        <span className="text-[10px] text-[#6E6B63]">
                           {new Date(conv.lastMessageTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>
-                      <p className={`text-[12px] truncate ${conv.unread ? 'text-[#F8F8FF] font-medium' : 'text-[#8B7E9F]'}`}>
+                      <p className={`text-[12px] truncate ${conv.unread ? 'text-[#EDEBE4] font-medium' : 'text-[#8E8B82]'}`}>
                         {conv.lastMessage}
                       </p>
                     </div>
@@ -235,11 +235,11 @@ export default function MessagesPage() {
         </div>
 
         {/* Main Chat Area */}
-        <div className="flex-1 flex flex-col bg-[#060611]">
+        <div className="flex-1 flex flex-col bg-[#0E0E0D]">
           {selectedConversation ? (
             <>
               {/* Chat Header */}
-              <div className="p-4 border-b border-white/5 bg-[#0D0D15]">
+              <div className="p-4 border-b border-white/5 bg-[#121211]">
                 <div className="flex items-center gap-3">
                   <img
                     src={selectedConversation.avatar}
@@ -247,8 +247,8 @@ export default function MessagesPage() {
                     className="w-10 h-10 rounded-full"
                   />
                   <div>
-                    <div className="text-[14px] font-bold text-[#F8F8FF]">@{selectedConversation.handle}</div>
-                    <div className="text-[11px] text-[#8B7E9F]">Active now</div>
+                    <div className="text-[14px] font-bold text-[#EDEBE4]">@{selectedConversation.handle}</div>
+                    <div className="text-[11px] text-[#8E8B82]">Active now</div>
                   </div>
                 </div>
               </div>
@@ -261,11 +261,11 @@ export default function MessagesPage() {
                     <div key={msg.id} className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
                       <div className={`max-w-md px-4 py-2 rounded-2xl ${
                         isMe 
-                          ? 'bg-[#A78BFA] text-white' 
-                          : 'bg-[#1E1826] text-[#F8F8FF]'
+                          ? 'bg-[#F0883E] text-[#121211]' 
+                          : 'bg-[#191917] text-[#EDEBE4]'
                       }`}>
                         <p className="text-[13px]">{msg.content}</p>
-                        <p className={`text-[10px] mt-1 ${isMe ? 'text-white/70' : 'text-[#606080]'}`}>
+                        <p className={`text-[10px] mt-1 ${isMe ? 'text-white/70' : 'text-[#6E6B63]'}`}>
                           {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </p>
                       </div>
@@ -276,7 +276,7 @@ export default function MessagesPage() {
               </div>
 
               {/* Input */}
-              <div className="p-4 border-t border-white/5 bg-[#0D0D15]">
+              <div className="p-4 border-t border-white/5 bg-[#121211]">
                 <div className="flex items-end gap-2">
                   <textarea
                     value={newMessage}
@@ -284,12 +284,12 @@ export default function MessagesPage() {
                     onKeyPress={handleKeyPress}
                     placeholder="Type a message..."
                     rows={1}
-                    className="flex-1 px-4 py-3 bg-[#1E1826] border border-white/5 rounded-xl text-[13px] text-white placeholder-[#8B7E9F] focus:outline-none focus:border-[#A78BFA] resize-none"
+                    className="flex-1 px-4 py-3 bg-[#191917] border border-white/5 rounded-xl text-[13px] text-white placeholder-[#8E8B82] focus:outline-none focus:border-[#F0883E] resize-none"
                   />
                   <button
                     onClick={handleSend}
                     disabled={!newMessage.trim() || sending}
-                    className="p-3 bg-[#A78BFA] hover:bg-[#8B5CF6] text-white rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="p-3 bg-[#F0883E] hover:bg-[#FFA657] text-[#121211] rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {sending ? (
                       <Loader2 className="h-5 w-5 animate-spin" />
@@ -298,7 +298,7 @@ export default function MessagesPage() {
                     )}
                   </button>
                 </div>
-                <p className="text-[10px] text-[#606080] mt-2">
+                <p className="text-[10px] text-[#6E6B63] mt-2">
                   Press Enter to send, Shift+Enter for new line
                 </p>
               </div>
@@ -306,11 +306,11 @@ export default function MessagesPage() {
           ) : (
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#1E1826] flex items-center justify-center">
-                  <Send className="h-8 w-8 text-[#8B7E9F]" />
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#191917] flex items-center justify-center">
+                  <Send className="h-8 w-8 text-[#8E8B82]" />
                 </div>
-                <p className="text-[14px] text-[#F8F8FF] font-bold mb-1">Select a conversation</p>
-                <p className="text-[12px] text-[#8B7E9F]">Choose a conversation from the sidebar to start chatting</p>
+                <p className="text-[14px] text-[#EDEBE4] font-bold mb-1">Select a conversation</p>
+                <p className="text-[12px] text-[#8E8B82]">Choose a conversation from the sidebar to start chatting</p>
               </div>
             </div>
           )}
