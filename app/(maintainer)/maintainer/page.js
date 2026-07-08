@@ -66,12 +66,17 @@ export default function MaintainerDashboardPage() {
     let alive = true
     setLoading(true)
     ;(async () => {
-      const result = await getMaintainerDashboardData(handle)
-      if (!alive) return
-      if (result.success) {
-        setData(result)
+      try {
+        const result = await getMaintainerDashboardData(handle)
+        if (!alive) return
+        if (result.success) {
+          setData(result)
+        }
+      } catch (err) {
+        console.error('Failed to load maintainer dashboard:', err)
+      } finally {
+        if (alive) setLoading(false)
       }
-      setLoading(false)
     })()
     return () => { alive = false }
   }, [handle])
@@ -87,8 +92,8 @@ export default function MaintainerDashboardPage() {
   if (resolving) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#A0A0C0]">
-          <Loader2 className="h-5 w-5 animate-spin text-[#06B6D4]" />
+        <div className="flex items-center gap-3 text-[#A5A299]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#5FB3A1]" />
           <span>Resolving your GitHub identity…</span>
         </div>
       </div>
@@ -98,10 +103,10 @@ export default function MaintainerDashboardPage() {
   if (!handle) {
     return (
       <div className="min-h-screen flex items-center justify-center px-6">
-        <div className="text-center bg-[#1E1826] border border-white/5 rounded-2xl p-10 max-w-md">
-          <Github className="h-8 w-8 mx-auto text-[#06B6D4] mb-3" />
+        <div className="text-center bg-[#191917] border border-white/5 rounded-2xl p-10 max-w-md">
+          <Github className="h-8 w-8 mx-auto text-[#5FB3A1] mb-3" />
           <h2 className="text-lg font-extrabold mb-2">No GitHub handle found</h2>
-          <p className="text-[13px] text-[#8B7E9F] mb-5">Head to the dashboard first to connect your profile.</p>
+          <p className="text-[13px] text-[#8E8B82] mb-5">Head to the dashboard first to connect your profile.</p>
           <button onClick={() => router.push('/dashboard')} className="btn-primary">Go to Dashboard</button>
         </div>
       </div>
@@ -114,7 +119,7 @@ export default function MaintainerDashboardPage() {
         <Topbar title="Maintainer Command Center" subtitle="Manage your repositories and team" />
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-10">
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="h-8 w-8 animate-spin text-[#06B6D4]" />
+            <Loader2 className="h-8 w-8 animate-spin text-[#5FB3A1]" />
           </div>
         </div>
       </>
@@ -127,7 +132,7 @@ export default function MaintainerDashboardPage() {
         <Topbar title="Maintainer Command Center" subtitle="Manage your repositories and team" />
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-10">
           <div className="text-center py-20">
-            <p className="text-[#8B7E9F]">Unable to load dashboard data. Please try again.</p>
+            <p className="text-[#8E8B82]">Unable to load dashboard data. Please try again.</p>
           </div>
         </div>
       </>
@@ -155,7 +160,7 @@ export default function MaintainerDashboardPage() {
             {/* Tab switcher + Repo filter */}
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
               {/* Tabs */}
-              <div className="flex items-center gap-2 bg-[#1E1826] border border-white/5 rounded-xl p-1">
+              <div className="flex items-center gap-2 bg-[#191917] border border-white/5 rounded-xl p-1">
                 {TABS.map((tab) => (
                   <button
                     key={tab.key}
@@ -165,12 +170,12 @@ export default function MaintainerDashboardPage() {
                     {activeTab === tab.key && (
                       <motion.div
                         layoutId="maintainer-tab"
-                        className="absolute inset-0 bg-[#06B6D4] rounded-lg"
-                        style={{ boxShadow: '0 0 20px rgba(6,182,212,0.4)' }}
+                        className="absolute inset-0 bg-[#5FB3A1] rounded-lg"
+                        style={{ boxShadow: '0 0 20px rgba(95,179,161,0.4)' }}
                         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                       />
                     )}
-                    <span className={`relative z-10 ${activeTab === tab.key ? 'text-white' : 'text-[#8B7E9F]'}`}>
+                    <span className={`relative z-10 ${activeTab === tab.key ? 'text-white' : 'text-[#8E8B82]'}`}>
                       {tab.label}
                     </span>
                   </button>
@@ -181,15 +186,15 @@ export default function MaintainerDashboardPage() {
               <div className="relative">
                 <button
                   onClick={() => setRepoDropdown(o => !o)}
-                  className="flex items-center gap-2 bg-[#1E1826] border border-white/5 rounded-lg px-3 py-2 text-[13px] hover:border-white/15 transition-colors min-w-[240px] max-w-[320px]"
+                  className="flex items-center gap-2 bg-[#191917] border border-white/5 rounded-lg px-3 py-2 text-[13px] hover:border-white/15 transition-colors min-w-[240px] max-w-[320px]"
                 >
                   <span className="truncate flex-1 text-left">
                     {repoOptions.find(r => r.value === selectedRepo)?.label || 'All Repositories'}
                   </span>
-                  <ChevronDown className="h-3.5 w-3.5 text-[#8B7E9F]" />
+                  <ChevronDown className="h-3.5 w-3.5 text-[#8E8B82]" />
                 </button>
                 {repoDropdown && (
-                  <div className="absolute right-0 mt-2 w-[340px] bg-[#15111A] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-20 max-h-[320px] overflow-y-auto">
+                  <div className="absolute right-0 mt-2 w-[340px] bg-[#121211] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-20 max-h-[320px] overflow-y-auto">
                     {repoOptions.map((repo) => (
                       <button
                         key={repo.value}
