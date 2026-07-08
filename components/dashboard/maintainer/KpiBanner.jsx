@@ -8,16 +8,16 @@ export default function KpiBanner({ stats }) {
       icon: Users,
       label: 'Team Online',
       value: `${stats.teamOnline}/${stats.teamTotal}`,
-      color: '#06B6D4',
-      glow: 'rgba(6,182,212,0.3)',
+      color: '#5FB3A1',
+      glow: 'rgba(95,179,161,0.3)',
       subtitle: 'members active',
     },
     {
       icon: AlertTriangle,
       label: 'Urgent Issues',
       value: stats.urgentCount,
-      color: '#EF4444',
-      glow: 'rgba(239,68,68,0.3)',
+      color: '#F85149',
+      glow: 'rgba(248,81,73,0.3)',
       subtitle: 'needs attention',
       pulse: stats.urgentCount > 0,
     },
@@ -25,16 +25,16 @@ export default function KpiBanner({ stats }) {
       icon: GitPullRequest,
       label: 'Open PRs',
       value: stats.openPRsCount,
-      color: '#06B6D4',
-      glow: 'rgba(6,182,212,0.3)',
+      color: '#5FB3A1',
+      glow: 'rgba(95,179,161,0.3)',
       subtitle: 'awaiting review',
     },
     {
       icon: Shield,
       label: 'Mentor-Verified PRs',
       value: mentorVerifiedCount,
-      color: '#4ADE80',
-      glow: 'rgba(74,222,128,0.3)',
+      color: '#56D364',
+      glow: 'rgba(86,211,100,0.3)',
       subtitle: 'peer reviewed',
     },
   ]
@@ -55,13 +55,13 @@ export default function KpiBanner({ stats }) {
             />
             <div className="relative flex items-center justify-between">
               <div>
-                <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#606080] mb-2">
+                <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63] mb-2">
                   {kpi.label}
                 </div>
                 <div className="text-4xl font-extrabold mb-1" style={{ color: kpi.color }}>
                   {kpi.value}
                 </div>
-                <div className="text-[11px] text-[#8B7E9F]">{kpi.subtitle}</div>
+                <div className="text-[11px] text-[#8E8B82]">{kpi.subtitle}</div>
               </div>
               <div
                 className="w-14 h-14 rounded-xl flex items-center justify-center relative"
