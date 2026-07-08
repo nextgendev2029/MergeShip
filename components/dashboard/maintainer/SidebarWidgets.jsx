@@ -5,19 +5,19 @@ export function RepoHealthMini({ repos }) {
   if (!repos || repos.length === 0) return null
 
   return (
-    <div className="bg-[#1E1826] border border-white/5 rounded-xl p-5 mb-4">
-      <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#606080] mb-4">
+    <div className="bg-[#191917] border border-white/5 rounded-xl p-5 mb-4">
+      <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63] mb-4">
         Repo Health
       </div>
       <div className="space-y-3">
         {repos.slice(0, 5).map((repo) => {
           const health = repo.health || 75
-          const color = health >= 80 ? '#4ADE80' : health >= 60 ? '#FBBF24' : '#EF4444'
+          const color = health >= 80 ? '#56D364' : health >= 60 ? '#E3B341' : '#F85149'
           
           return (
             <div key={repo.name}>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[11px] text-[#F8F8FF] truncate">{repo.name}</span>
+                <span className="text-[11px] text-[#EDEBE4] truncate">{repo.name}</span>
                 <span className="text-[10px] font-bold" style={{ color }}>{health}%</span>
               </div>
               <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
@@ -38,13 +38,13 @@ export function TeamSnapshot({ members }) {
   if (!members || members.length === 0) return null
 
   return (
-    <div className="bg-[#1E1826] border border-white/5 rounded-xl p-5 mb-4">
-      <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#606080] mb-4">
+    <div className="bg-[#191917] border border-white/5 rounded-xl p-5 mb-4">
+      <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63] mb-4">
         Team Snapshot
       </div>
       <div className="space-y-3">
         {members.slice(0, 6).map((member) => {
-          const workloadColor = member.workload >= 80 ? '#EF4444' : member.workload >= 50 ? '#FBBF24' : '#06B6D4'
+          const workloadColor = member.workload >= 80 ? '#F85149' : member.workload >= 50 ? '#E3B341' : '#5FB3A1'
           
           return (
             <div key={member.login} className="flex items-center gap-3">
@@ -56,13 +56,13 @@ export function TeamSnapshot({ members }) {
                   onError={(e) => { e.currentTarget.src = 'https://github.com/github.png?size=64' }}
                 />
                 {member.online && (
-                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#4ADE80] border-2 border-[#1E1826]" />
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#56D364] border-2 border-[#191917]" />
                 )}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[11px] font-bold text-[#F8F8FF] truncate">{member.login}</span>
-                  <span className="text-[9px] text-[#8B7E9F]">{member.role}</span>
+                  <span className="text-[11px] font-bold text-[#EDEBE4] truncate">{member.login}</span>
+                  <span className="text-[9px] text-[#8E8B82]">{member.role}</span>
                 </div>
                 <div className="h-1 bg-white/5 rounded-full overflow-hidden">
                   <div
@@ -90,10 +90,10 @@ export function ActivityFeed({ events }) {
   }
 
   const getEventColor = (type) => {
-    if (type === 'PushEvent') return '#06B6D4'
-    if (type === 'PullRequestEvent') return '#A78BFA'
-    if (type === 'IssuesEvent') return '#FBBF24'
-    return '#8B7E9F'
+    if (type === 'PushEvent') return '#5FB3A1'
+    if (type === 'PullRequestEvent') return '#F0883E'
+    if (type === 'IssuesEvent') return '#E3B341'
+    return '#8E8B82'
   }
 
   const getEventLabel = (event) => {
@@ -104,8 +104,8 @@ export function ActivityFeed({ events }) {
   }
 
   return (
-    <div className="bg-[#1E1826] border border-white/5 rounded-xl p-5">
-      <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#606080] mb-4">
+    <div className="bg-[#191917] border border-white/5 rounded-xl p-5">
+      <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63] mb-4">
         Activity Feed
       </div>
       <div className="space-y-3">
@@ -122,12 +122,12 @@ export function ActivityFeed({ events }) {
                 <Icon className="h-3 w-3" style={{ color }} />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] text-[#F8F8FF] leading-tight mb-1">
+                <p className="text-[11px] text-[#EDEBE4] leading-tight mb-1">
                   <span className="font-bold">{event.actor}</span>{' '}
-                  <span className="text-[#8B7E9F]">{getEventLabel(event)}</span>
+                  <span className="text-[#8E8B82]">{getEventLabel(event)}</span>
                 </p>
                 {event.created_at && (
-                  <span className="text-[9px] text-[#606080]">
+                  <span className="text-[9px] text-[#6E6B63]">
                     {formatDistanceToNow(new Date(event.created_at), { addSuffix: true })}
                   </span>
                 )}
