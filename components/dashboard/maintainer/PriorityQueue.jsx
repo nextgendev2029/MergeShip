@@ -5,9 +5,9 @@ import LevelBadge from '../LevelBadge'
 export default function PriorityQueue({ issues }) {
   if (!issues || issues.length === 0) {
     return (
-      <div className="text-center py-12 text-[#8B7E9F]">
+      <div className="text-center py-12 text-[#8E8B82]">
         <AlertCircle className="h-8 w-8 mx-auto mb-2 opacity-50" />
-        <p>No urgent issues at the moment 🎉</p>
+        <p>No urgent issues at the moment.</p>
       </div>
     )
   }
@@ -33,7 +33,7 @@ export default function PriorityQueue({ issues }) {
   return (
     <div className="space-y-3">
       {sorted.map((issue) => {
-        const priorityColor = issue.isUrgent ? '#EF4444' : '#FBBF24'
+        const priorityColor = issue.isUrgent ? '#F85149' : '#E3B341'
         const priorityLabel = issue.isUrgent ? 'Critical' : 'High'
         const contributorLevel = issue.contributorLevel || 1
         const mentorReviewed = issue.mentorReviewed
@@ -47,7 +47,7 @@ export default function PriorityQueue({ issues }) {
             rel="noopener noreferrer"
             className="block group"
           >
-            <div className="bg-[#1E1826] border border-white/5 hover:border-[#06B6D4]/30 rounded-xl p-4 transition-all hover:-translate-y-0.5">
+            <div className="bg-[#191917] border border-white/5 hover:border-[#5FB3A1]/30 rounded-xl p-4 transition-all hover:-translate-y-0.5">
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
@@ -56,35 +56,35 @@ export default function PriorityQueue({ issues }) {
                   >
                     {priorityLabel}
                   </span>
-                  <span className="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest bg-[#06B6D4]/15 text-[#06B6D4] border border-[#06B6D4]/30">
+                  <span className="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest bg-[#5FB3A1]/15 text-[#5FB3A1] border border-[#5FB3A1]/30">
                     {issue.category}
                   </span>
                   {mentorReviewed && (
-                    <span className="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/30 flex items-center gap-1">
+                    <span className="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest bg-[#56D364]/15 text-[#56D364] border border-[#56D364]/30 flex items-center gap-1">
                       <Shield className="h-2.5 w-2.5" />
                       ✓ Reviewed by L{mentorLevel} Mentor
                     </span>
                   )}
                   {!mentorReviewed && contributorLevel === 1 && (
-                    <span className="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest bg-[#FBBF24]/15 text-[#FBBF24] border border-[#FBBF24]/30">
+                    <span className="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest bg-[#E3B341]/15 text-[#E3B341] border border-[#E3B341]/30">
                       ⚠ No peer review
                     </span>
                   )}
                 </div>
-                <ExternalLink className="h-3.5 w-3.5 text-[#606080] group-hover:text-[#06B6D4] transition-colors" />
+                <ExternalLink className="h-3.5 w-3.5 text-[#6E6B63] group-hover:text-[#5FB3A1] transition-colors" />
               </div>
 
-              <h3 className="text-[14px] font-bold text-[#F8F8FF] mb-2 line-clamp-2">
+              <h3 className="text-[14px] font-bold text-[#EDEBE4] mb-2 line-clamp-2">
                 {issue.title}
               </h3>
 
               {issue.body && (
-                <p className="text-[12px] text-[#8B7E9F] mb-3 line-clamp-2">
+                <p className="text-[12px] text-[#8E8B82] mb-3 line-clamp-2">
                   {issue.body}
                 </p>
               )}
 
-              <div className="flex items-center justify-between text-[11px] text-[#8B7E9F]">
+              <div className="flex items-center justify-between text-[11px] text-[#8E8B82]">
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1.5">
                     <img
@@ -104,7 +104,7 @@ export default function PriorityQueue({ issues }) {
                     {issue.created_at && formatDistanceToNow(new Date(issue.created_at), { addSuffix: true })}
                   </span>
                 </div>
-                <span className="text-[10px] text-[#606080]">{issue.repo}</span>
+                <span className="text-[10px] text-[#6E6B63]">{issue.repo}</span>
               </div>
             </div>
           </a>
