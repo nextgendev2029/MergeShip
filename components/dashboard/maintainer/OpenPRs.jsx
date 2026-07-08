@@ -4,7 +4,7 @@ import { formatDistanceToNow } from 'date-fns'
 export default function OpenPRs({ prs }) {
   if (!prs || prs.length === 0) {
     return (
-      <div className="text-center py-12 text-[#8B7E9F]">
+      <div className="text-center py-12 text-[#8E8B82]">
         <GitPullRequest className="h-8 w-8 mx-auto mb-2 opacity-50" />
         <p>No open pull requests</p>
       </div>
@@ -14,7 +14,7 @@ export default function OpenPRs({ prs }) {
   return (
     <div className="space-y-3">
       {prs.map((pr) => {
-        const statusColor = pr.mergeable_state === 'clean' ? '#4ADE80' : '#FBBF24'
+        const statusColor = pr.mergeable_state === 'clean' ? '#56D364' : '#E3B341'
         const statusLabel = pr.mergeable_state === 'clean' ? 'Approved' : 'Pending'
 
         return (
@@ -25,10 +25,10 @@ export default function OpenPRs({ prs }) {
             rel="noopener noreferrer"
             className="block group"
           >
-            <div className="bg-[#1E1826] border border-white/5 hover:border-[#06B6D4]/30 rounded-xl p-4 transition-all hover:-translate-y-0.5">
+            <div className="bg-[#191917] border border-white/5 hover:border-[#5FB3A1]/30 rounded-xl p-4 transition-all hover:-translate-y-0.5">
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div className="flex items-center gap-2">
-                  <GitPullRequest className="h-4 w-4 text-[#06B6D4]" />
+                  <GitPullRequest className="h-4 w-4 text-[#5FB3A1]" />
                   <span
                     className="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-widest"
                     style={{ background: `${statusColor}22`, color: statusColor, border: `1px solid ${statusColor}44` }}
@@ -36,10 +36,10 @@ export default function OpenPRs({ prs }) {
                     {statusLabel}
                   </span>
                 </div>
-                <ExternalLink className="h-3.5 w-3.5 text-[#606080] group-hover:text-[#06B6D4] transition-colors" />
+                <ExternalLink className="h-3.5 w-3.5 text-[#6E6B63] group-hover:text-[#5FB3A1] transition-colors" />
               </div>
 
-              <h3 className="text-[14px] font-bold text-[#F8F8FF] mb-3 line-clamp-2">
+              <h3 className="text-[14px] font-bold text-[#EDEBE4] mb-3 line-clamp-2">
                 {pr.title}
               </h3>
 
@@ -52,22 +52,22 @@ export default function OpenPRs({ prs }) {
                       className="w-4 h-4 rounded-full"
                       onError={(e) => { e.currentTarget.style.visibility = 'hidden' }}
                     />
-                    <span className="text-[#8B7E9F]">{pr.user?.login}</span>
+                    <span className="text-[#8E8B82]">{pr.user?.login}</span>
                   </span>
-                  <span className="flex items-center gap-1 text-[#4ADE80]">
+                  <span className="flex items-center gap-1 text-[#56D364]">
                     <Plus className="h-3 w-3" /> {pr.additions || 0}
                   </span>
-                  <span className="flex items-center gap-1 text-[#EF4444]">
+                  <span className="flex items-center gap-1 text-[#F85149]">
                     <Minus className="h-3 w-3" /> {pr.deletions || 0}
                   </span>
                   {pr.created_at && (
-                    <span className="flex items-center gap-1 text-[#8B7E9F]">
+                    <span className="flex items-center gap-1 text-[#8E8B82]">
                       <Clock className="h-3 w-3" />
                       {formatDistanceToNow(new Date(pr.created_at), { addSuffix: true })}
                     </span>
                   )}
                 </div>
-                <span className="text-[10px] text-[#606080]">{pr.repo}</span>
+                <span className="text-[10px] text-[#6E6B63]">{pr.repo}</span>
               </div>
             </div>
           </a>
