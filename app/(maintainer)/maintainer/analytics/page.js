@@ -53,12 +53,17 @@ export default function AnalyticsPage() {
     let alive = true
     setLoading(true)
     ;(async () => {
-      const result = await getAnalyticsData(handle)
-      if (!alive) return
-      if (result.success) {
-        setData(result)
+      try {
+        const result = await getAnalyticsData(handle)
+        if (!alive) return
+        if (result.success) {
+          setData(result)
+        }
+      } catch (err) {
+        console.error('Failed to load data:', err)
+      } finally {
+        if (alive) setLoading(false)
       }
-      setLoading(false)
     })()
     return () => { alive = false }
   }, [handle])
@@ -66,8 +71,8 @@ export default function AnalyticsPage() {
   if (resolving) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#A0A0C0]">
-          <Loader2 className="h-5 w-5 animate-spin text-[#06B6D4]" />
+        <div className="flex items-center gap-3 text-[#A5A299]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#5FB3A1]" />
           <span>Resolving your GitHub identity…</span>
         </div>
       </div>
@@ -77,10 +82,10 @@ export default function AnalyticsPage() {
   if (!handle) {
     return (
       <div className="min-h-screen flex items-center justify-center px-6">
-        <div className="text-center bg-[#1E1826] border border-white/5 rounded-2xl p-10 max-w-md">
-          <Github className="h-8 w-8 mx-auto text-[#06B6D4] mb-3" />
+        <div className="text-center bg-[#191917] border border-white/5 rounded-2xl p-10 max-w-md">
+          <Github className="h-8 w-8 mx-auto text-[#5FB3A1] mb-3" />
           <h2 className="text-lg font-extrabold mb-2">No GitHub handle found</h2>
-          <p className="text-[13px] text-[#8B7E9F] mb-5">Head to the dashboard first to connect your profile.</p>
+          <p className="text-[13px] text-[#8E8B82] mb-5">Head to the dashboard first to connect your profile.</p>
           <button onClick={() => router.push('/dashboard')} className="btn-primary">Go to Dashboard</button>
         </div>
       </div>
@@ -93,7 +98,7 @@ export default function AnalyticsPage() {
         <Topbar title="Repository Analytics" subtitle="Deep insights into your projects" />
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-10">
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="h-8 w-8 animate-spin text-[#06B6D4]" />
+            <Loader2 className="h-8 w-8 animate-spin text-[#5FB3A1]" />
           </div>
         </div>
       </>
@@ -106,7 +111,7 @@ export default function AnalyticsPage() {
         <Topbar title="Repository Analytics" subtitle="Deep insights into your projects" />
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-10">
           <div className="text-center py-20">
-            <p className="text-[#8B7E9F]">Unable to load analytics data. Please try again.</p>
+            <p className="text-[#8E8B82]">Unable to load analytics data. Please try again.</p>
           </div>
         </div>
       </>
@@ -127,25 +132,25 @@ export default function AnalyticsPage() {
             icon={TrendingUp}
             label="Merge Velocity"
             value={data.summary.mergeVelocity}
-            color="#06B6D4"
+            color="#5FB3A1"
           />
           <SummaryCard
             icon={Target}
             label="Closure Rate"
             value={data.summary.closureRate}
-            color="#4ADE80"
+            color="#56D364"
           />
           <SummaryCard
             icon={Users}
             label="Contributor Retention"
             value={data.summary.contributorRetention}
-            color="#A78BFA"
+            color="#F0883E"
           />
           <SummaryCard
             icon={AlertCircle}
             label="Backlog"
             value={data.summary.backlog}
-            color="#FBBF24"
+            color="#E3B341"
           />
         </div>
 
@@ -154,23 +159,23 @@ export default function AnalyticsPage() {
           <h2 className="text-xl font-bold mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
             Repository Health
           </h2>
-          <div className="bg-[#1E1826] border border-white/5 rounded-2xl overflow-hidden">
+          <div className="bg-[#191917] border border-white/5 rounded-2xl overflow-hidden">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-white/5">
-                  <th className="text-left p-4 text-[10px] font-black uppercase tracking-[0.22em] text-[#606080]">Repository</th>
-                  <th className="text-left p-4 text-[10px] font-black uppercase tracking-[0.22em] text-[#606080]">Health Score</th>
-                  <th className="text-left p-4 text-[10px] font-black uppercase tracking-[0.22em] text-[#606080]">Open Issues</th>
-                  <th className="text-left p-4 text-[10px] font-black uppercase tracking-[0.22em] text-[#606080]">Stars</th>
-                  <th className="text-left p-4 text-[10px] font-black uppercase tracking-[0.22em] text-[#606080]">Forks</th>
+                  <th className="text-left p-4 text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63]">Repository</th>
+                  <th className="text-left p-4 text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63]">Health Score</th>
+                  <th className="text-left p-4 text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63]">Open Issues</th>
+                  <th className="text-left p-4 text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63]">Stars</th>
+                  <th className="text-left p-4 text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63]">Forks</th>
                 </tr>
               </thead>
               <tbody>
                 {(data.repoHealth || []).map((repo) => {
-                  const healthColor = repo.health >= 80 ? '#4ADE80' : repo.health >= 60 ? '#FBBF24' : '#EF4444'
+                  const healthColor = repo.health >= 80 ? '#56D364' : repo.health >= 60 ? '#E3B341' : '#F85149'
                   return (
                     <tr key={repo.name} className="border-b border-white/5 last:border-0">
-                      <td className="p-4 text-[13px] font-medium text-[#F8F8FF]">{repo.name}</td>
+                      <td className="p-4 text-[13px] font-medium text-[#EDEBE4]">{repo.name}</td>
                       <td className="p-4">
                         <div className="flex items-center gap-3">
                           <div className="flex-1 h-2 bg-white/5 rounded-full overflow-hidden max-w-[120px]">
@@ -184,9 +189,9 @@ export default function AnalyticsPage() {
                           </span>
                         </div>
                       </td>
-                      <td className="p-4 text-[13px] text-[#8B7E9F]">{repo.openIssues}</td>
-                      <td className="p-4 text-[13px] text-[#8B7E9F]">{repo.stars}</td>
-                      <td className="p-4 text-[13px] text-[#8B7E9F]">{repo.forks}</td>
+                      <td className="p-4 text-[13px] text-[#8E8B82]">{repo.openIssues}</td>
+                      <td className="p-4 text-[13px] text-[#8E8B82]">{repo.stars}</td>
+                      <td className="p-4 text-[13px] text-[#8E8B82]">{repo.forks}</td>
                     </tr>
                   )
                 })}
@@ -198,7 +203,7 @@ export default function AnalyticsPage() {
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Issues opened vs closed */}
-          <div className="bg-[#1E1826] border border-white/5 rounded-2xl p-6">
+          <div className="bg-[#191917] border border-white/5 rounded-2xl p-6">
             <h3 className="text-[15px] font-bold mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
               Issues Opened vs Closed
             </h3>
@@ -207,28 +212,28 @@ export default function AnalyticsPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
                 <XAxis
                   dataKey="date"
-                  stroke="#606080"
-                  tick={{ fontSize: 10, fill: '#606080' }}
+                  stroke="#6E6B63"
+                  tick={{ fontSize: 10, fill: '#6E6B63' }}
                   tickFormatter={(v) => new Date(v).getDate().toString()}
                 />
-                <YAxis stroke="#606080" tick={{ fontSize: 10, fill: '#606080' }} />
+                <YAxis stroke="#6E6B63" tick={{ fontSize: 10, fill: '#6E6B63' }} />
                 <Tooltip
                   contentStyle={{
-                    background: '#15111A',
+                    background: '#121211',
                     border: '1px solid rgba(255,255,255,0.1)',
                     borderRadius: '8px',
                     fontSize: '12px',
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: '12px' }} />
-                <Line type="monotone" dataKey="opened" stroke="#06B6D4" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="closed" stroke="#A78BFA" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="opened" stroke="#5FB3A1" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="closed" stroke="#F0883E" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
 
           {/* Merge velocity trend */}
-          <div className="bg-[#1E1826] border border-white/5 rounded-2xl p-6">
+          <div className="bg-[#191917] border border-white/5 rounded-2xl p-6">
             <h3 className="text-[15px] font-bold mb-4" style={{ fontFamily: 'Outfit, sans-serif' }}>
               Merge Velocity Trend (hours)
             </h3>
@@ -237,21 +242,21 @@ export default function AnalyticsPage() {
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
                 <XAxis
                   dataKey="date"
-                  stroke="#606080"
-                  tick={{ fontSize: 10, fill: '#606080' }}
+                  stroke="#6E6B63"
+                  tick={{ fontSize: 10, fill: '#6E6B63' }}
                   tickFormatter={(v) => new Date(v).getDate().toString()}
                 />
-                <YAxis stroke="#606080" tick={{ fontSize: 10, fill: '#606080' }} />
+                <YAxis stroke="#6E6B63" tick={{ fontSize: 10, fill: '#6E6B63' }} />
                 <Tooltip
                   contentStyle={{
-                    background: '#15111A',
+                    background: '#121211',
                     border: '1px solid rgba(255,255,255,0.1)',
                     borderRadius: '8px',
                     fontSize: '12px',
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: '12px' }} />
-                <Line type="monotone" dataKey="hours" stroke="#06B6D4" strokeWidth={2} dot={false} name="Avg Hours" />
+                <Line type="monotone" dataKey="hours" stroke="#5FB3A1" strokeWidth={2} dot={false} name="Avg Hours" />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -263,14 +268,14 @@ export default function AnalyticsPage() {
 
 function SummaryCard({ icon: Icon, label, value, color }) {
   return (
-    <div className="bg-[#1E1826] border border-white/5 rounded-2xl p-5 relative overflow-hidden">
+    <div className="bg-[#191917] border border-white/5 rounded-2xl p-5 relative overflow-hidden">
       <div
         className="absolute -top-10 -right-10 w-32 h-32 rounded-full blur-3xl"
         style={{ background: `${color}22` }}
       />
       <div className="relative flex items-center justify-between">
         <div>
-          <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#606080] mb-2">
+          <div className="text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63] mb-2">
             {label}
           </div>
           <div className="text-3xl font-extrabold" style={{ color }}>
