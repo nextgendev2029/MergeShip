@@ -9,12 +9,12 @@ import Topbar from '@/components/layout/Topbar'
 import { formatDistanceToNow } from 'date-fns'
 
 const CATEGORIES = [
-  { key: 'All', label: 'All', color: '#06B6D4' },
-  { key: 'Bug', label: 'Bug', color: '#EF4444' },
-  { key: 'Feature', label: 'Feature', color: '#A78BFA' },
-  { key: 'Duplicate', label: 'Duplicate', color: '#FBBF24' },
-  { key: 'Question', label: 'Question', color: '#67E8F9' },
-  { key: 'Docs', label: 'Docs', color: '#4ADE80' },
+  { key: 'All', label: 'All', color: '#5FB3A1' },
+  { key: 'Bug', label: 'Bug', color: '#F85149' },
+  { key: 'Feature', label: 'Feature', color: '#F0883E' },
+  { key: 'Duplicate', label: 'Duplicate', color: '#E3B341' },
+  { key: 'Question', label: 'Question', color: '#8FD0C0' },
+  { key: 'Docs', label: 'Docs', color: '#56D364' },
 ]
 
 export default function TriagePage() {
@@ -66,13 +66,18 @@ export default function TriagePage() {
     let alive = true
     setLoading(true)
     ;(async () => {
-      const result = await getTriageData(handle, null, selectedRepo)
-      if (!alive) return
-      if (result.success) {
-        setData(result)
-        if (!selectedRepo) setSelectedRepo(result.repoName)
+      try {
+        const result = await getTriageData(handle, null, selectedRepo)
+        if (!alive) return
+        if (result.success) {
+          setData(result)
+          if (!selectedRepo) setSelectedRepo(result.repoName)
+        }
+      } catch (err) {
+        console.error('Failed to load data:', err)
+      } finally {
+        if (alive) setLoading(false)
       }
-      setLoading(false)
     })()
     return () => { alive = false }
   }, [handle, selectedRepo])
@@ -110,8 +115,8 @@ export default function TriagePage() {
   if (resolving) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="flex items-center gap-3 text-[#A0A0C0]">
-          <Loader2 className="h-5 w-5 animate-spin text-[#06B6D4]" />
+        <div className="flex items-center gap-3 text-[#A5A299]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#5FB3A1]" />
           <span>Resolving your GitHub identity…</span>
         </div>
       </div>
@@ -121,10 +126,10 @@ export default function TriagePage() {
   if (!handle) {
     return (
       <div className="min-h-screen flex items-center justify-center px-6">
-        <div className="text-center bg-[#1E1826] border border-white/5 rounded-2xl p-10 max-w-md">
-          <Github className="h-8 w-8 mx-auto text-[#06B6D4] mb-3" />
+        <div className="text-center bg-[#191917] border border-white/5 rounded-2xl p-10 max-w-md">
+          <Github className="h-8 w-8 mx-auto text-[#5FB3A1] mb-3" />
           <h2 className="text-lg font-extrabold mb-2">No GitHub handle found</h2>
-          <p className="text-[13px] text-[#8B7E9F] mb-5">Head to the dashboard first to connect your profile.</p>
+          <p className="text-[13px] text-[#8E8B82] mb-5">Head to the dashboard first to connect your profile.</p>
           <button onClick={() => router.push('/dashboard')} className="btn-primary">Go to Dashboard</button>
         </div>
       </div>
@@ -141,20 +146,20 @@ export default function TriagePage() {
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 py-10">
         {/* Repo selector */}
         <div className="relative mb-6">
-          <label className="text-[10px] font-black uppercase tracking-[0.22em] text-[#606080] mb-2 block">
+          <label className="text-[10px] font-black uppercase tracking-[0.22em] text-[#6E6B63] mb-2 block">
             Repository
           </label>
           <button
             onClick={() => setRepoDropdown(o => !o)}
-            className="flex items-center gap-2 bg-[#1E1826] border border-white/5 rounded-lg px-3 py-2 text-[13px] hover:border-white/15 transition-colors w-full max-w-md"
+            className="flex items-center gap-2 bg-[#191917] border border-white/5 rounded-lg px-3 py-2 text-[13px] hover:border-white/15 transition-colors w-full max-w-md"
           >
             <span className="truncate flex-1 text-left">
               {data?.repoName || 'Select repository'}
             </span>
-            <ChevronDown className="h-3.5 w-3.5 text-[#8B7E9F]" />
+            <ChevronDown className="h-3.5 w-3.5 text-[#8E8B82]" />
           </button>
           {repoDropdown && (
-            <div className="absolute left-0 mt-2 w-full max-w-md bg-[#15111A] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-20 max-h-[320px] overflow-y-auto">
+            <div className="absolute left-0 mt-2 w-full max-w-md bg-[#121211] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-20 max-h-[320px] overflow-y-auto">
               {(data?.allRepoNames || []).map((repo) => (
                 <button
                   key={repo.value}
@@ -170,7 +175,7 @@ export default function TriagePage() {
 
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="h-8 w-8 animate-spin text-[#06B6D4]" />
+            <Loader2 className="h-8 w-8 animate-spin text-[#5FB3A1]" />
           </div>
         ) : (
           <>
@@ -188,7 +193,7 @@ export default function TriagePage() {
                     className={`px-4 py-2 rounded-full text-[12px] font-bold tracking-wide transition-all ${
                       activeCategory === cat.key
                         ? 'text-white'
-                        : 'bg-[#1E1826] border border-white/5 text-[#A0A0C0] hover:border-white/15'
+                        : 'bg-[#191917] border border-white/5 text-[#A5A299] hover:border-white/15'
                     }`}
                     style={activeCategory === cat.key ? { background: cat.color } : {}}
                   >
@@ -200,7 +205,7 @@ export default function TriagePage() {
 
             {/* Triage queue */}
             {filteredQueue.length === 0 ? (
-              <div className="text-center py-20 text-[#8B7E9F]">
+              <div className="text-center py-20 text-[#8E8B82]">
                 <CheckCircle className="h-8 w-8 mx-auto mb-2 opacity-50" />
                 <p>No issues to triage in this category</p>
               </div>
@@ -227,10 +232,10 @@ export default function TriagePage() {
 function TriageCard({ issue, processing, onCategorize, onCloseDuplicate }) {
   const [actionMenu, setActionMenu] = useState(false)
 
-  const categoryColor = CATEGORIES.find(c => c.key === issue.category)?.color || '#06B6D4'
+  const categoryColor = CATEGORIES.find(c => c.key === issue.category)?.color || '#5FB3A1'
 
   return (
-    <div className="bg-[#1E1826] border border-white/5 rounded-2xl p-5">
+    <div className="bg-[#191917] border border-white/5 rounded-2xl p-5">
       <div className="flex items-start justify-between gap-3 mb-3">
         <div className="flex items-center gap-2 flex-wrap">
           <span
@@ -242,7 +247,7 @@ function TriageCard({ issue, processing, onCategorize, onCloseDuplicate }) {
           {(issue.labels || []).slice(0, 3).map((label) => (
             <span
               key={label}
-              className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-[#8B7E9F]"
+              className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-[#8E8B82]"
             >
               <Tag className="h-2.5 w-2.5" /> {label}
             </span>
@@ -252,18 +257,18 @@ function TriageCard({ issue, processing, onCategorize, onCloseDuplicate }) {
           href={issue.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[10px] text-[#06B6D4] hover:underline"
+          className="text-[10px] text-[#5FB3A1] hover:underline"
         >
           #{issue.number}
         </a>
       </div>
 
-      <h3 className="text-[15px] font-bold text-[#F8F8FF] mb-2">
+      <h3 className="text-[15px] font-bold text-[#EDEBE4] mb-2">
         {issue.title}
       </h3>
 
       {issue.body && (
-        <p className="text-[12px] text-[#8B7E9F] mb-4 line-clamp-2">
+        <p className="text-[12px] text-[#8E8B82] mb-4 line-clamp-2">
           {issue.body}
         </p>
       )}
@@ -277,14 +282,14 @@ function TriageCard({ issue, processing, onCategorize, onCloseDuplicate }) {
           onError={(e) => { e.currentTarget.src = 'https://github.com/github.png?size=64' }}
         />
         <div className="flex-1">
-          <div className="text-[12px] font-bold text-[#F8F8FF]">{issue.user.login}</div>
-          <div className="text-[10px] text-[#8B7E9F]">{issue.user.level} · Trust Score: {issue.user.trustScore}</div>
+          <div className="text-[12px] font-bold text-[#EDEBE4]">{issue.user.login}</div>
+          <div className="text-[10px] text-[#8E8B82]">{issue.user.level} · Trust Score: {issue.user.trustScore}</div>
         </div>
         <div className="text-right">
-          <div className="text-[10px] text-[#606080]">
+          <div className="text-[10px] text-[#6E6B63]">
             {issue.comments} comment{issue.comments === 1 ? '' : 's'}
           </div>
-          <div className="text-[9px] text-[#606080]">
+          <div className="text-[9px] text-[#6E6B63]">
             {formatDistanceToNow(new Date(issue.created_at), { addSuffix: true })}
           </div>
         </div>
@@ -296,12 +301,12 @@ function TriageCard({ issue, processing, onCategorize, onCloseDuplicate }) {
           <button
             onClick={() => setActionMenu(o => !o)}
             disabled={processing}
-            className="px-4 py-2 rounded-lg bg-[#06B6D4] text-white text-[12px] font-bold hover:bg-[#38BDF8] transition-colors disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-[#5FB3A1] text-white text-[12px] font-bold hover:bg-[#5FB3A1] transition-colors disabled:opacity-50"
           >
             {processing ? 'Processing...' : 'Categorize'}
           </button>
           {actionMenu && (
-            <div className="absolute left-0 mt-2 w-48 bg-[#15111A] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-20">
+            <div className="absolute left-0 mt-2 w-48 bg-[#121211] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-20">
               {CATEGORIES.filter(c => c.key !== 'All').map((cat) => (
                 <button
                   key={cat.key}
@@ -319,14 +324,14 @@ function TriageCard({ issue, processing, onCategorize, onCloseDuplicate }) {
         <button
           onClick={() => onCloseDuplicate(issue.number)}
           disabled={processing}
-          className="px-4 py-2 rounded-lg border border-white/10 text-[#F8F8FF] text-[12px] font-bold hover:bg-white/5 transition-colors disabled:opacity-50"
+          className="px-4 py-2 rounded-lg border border-white/10 text-[#EDEBE4] text-[12px] font-bold hover:bg-white/5 transition-colors disabled:opacity-50"
         >
           Close Duplicate
         </button>
 
         <button
           disabled={processing}
-          className="px-4 py-2 rounded-lg border border-white/10 text-[#F8F8FF] text-[12px] font-bold hover:bg-white/5 transition-colors disabled:opacity-50"
+          className="px-4 py-2 rounded-lg border border-white/10 text-[#EDEBE4] text-[12px] font-bold hover:bg-white/5 transition-colors disabled:opacity-50"
         >
           Assign
         </button>
